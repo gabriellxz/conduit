@@ -2,20 +2,24 @@ import { Link } from "react-router-dom";
 import Button from "../components/Button";
 import InputText from "../components/InputText";
 import { useForm } from "react-hook-form";
-import type { UserLogin } from "../types/user";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useLogin } from "../hooks/useUsers";
+import { loginSchema, type LoginFormData } from "../schemas/auth";
 
 export default function Login() {
 
     const {
         register,
         handleSubmit,
-        reset
-    } = useForm<UserLogin>();
+        reset,
+        formState: { errors }
+    } = useForm<LoginFormData>({
+        resolver: zodResolver(loginSchema)
+    });
 
     const { mutation } = useLogin();
 
-    function onSubmit(data: UserLogin) {
+    function onSubmit(data: LoginFormData) {
         mutation.mutate(data, {
             onSuccess: () => reset()
         })
@@ -35,15 +39,17 @@ export default function Login() {
                         <label className="mb-1">E-mail</label>
                         <InputText
                             type="email"
-                            {...register('email', { required: "E-mail é obrigatório" })}
+                            {...register('email')}
                         />
+                        {errors.email && <span className="text-red-500 text-sm mt-1">{errors.email.message}</span>}
                     </div>
                     <div className="flex flex-col mb-5">
                         <label className="mb-1">Senha</label>
                         <InputText
                             type="password"
-                            {...register('password', { required: "Senha é obrigatória" })}
+                            {...register('password')}
                         />
+                        {errors.password && <span className="text-red-500 text-sm mt-1">{errors.password.message}</span>}
                     </div>
                     <Button text="Entrar" className="bg-destaque text-destaque-suave rounded-4xl p-2 w-full font-semibold" />
                 </div>
