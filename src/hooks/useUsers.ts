@@ -13,7 +13,7 @@ export function useCreateUser() {
         onSuccess: data => {
             toast.success("Usuário criado com sucesso");
             setToken(data.data.user.token);
-            navigate("/")
+            navigate("/");
         },
         onError: () => {
             toast.error("Erro ao criar usuário.")
