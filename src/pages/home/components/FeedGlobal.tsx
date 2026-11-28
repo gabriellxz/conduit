@@ -1,0 +1,53 @@
+import type { Article } from "../../../types/article";
+import { Skeleton } from "@mui/material";
+import ArticleCard from "./ArticleCard";
+import { useGetArticles } from "../../../hooks/useArticles";
+import CardMessage from "../../../components/CardMessage";
+import Button from "../../../components/Button";
+
+export default function FeedGlobal() {
+    const { data, isLoading, error, refetch } = useGetArticles();
+
+    return (
+        <>
+            {isLoading ? (
+                //LOADING SKELETON
+                <>
+                    <Skeleton
+                        variant='rectangular'
+                        height={184}
+                        style={{ backgroundColor: "var(--superficie)", width: "100%", borderRadius: "18px", marginBottom: "10px" }}
+                    />
+                    <Skeleton
+                        variant='rectangular'
+                        height={184}
+                        style={{ backgroundColor: "var(--superficie)", width: "100%", borderRadius: "18px", marginBottom: "10px" }}
+                    />
+                    <Skeleton
+                        variant='rectangular'
+                        height={184}
+                        style={{ backgroundColor: "var(--superficie)", width: "100%", borderRadius: "18px", marginBottom: "10px" }}
+                    />
+                </>
+            ) : (
+                data?.articles.map((art: Article, index: number) => (
+                    <ArticleCard data={art} key={index} />
+                ))
+            )}
+
+            {
+                error &&
+                <CardMessage
+                    text="Algo deu errado. Verifique sua conexão."
+                    className="flex justify-center border-2 border-dashed border-line border-perigo p-4 rounded-[18px]"
+                >
+                    <Button
+                        fn={refetch}
+                        className="bg-destaque text-destaque-suave rounded-4xl p-2 font-semibold mt-5"
+                        text="Tentar novamente"
+                    />
+                </CardMessage>
+            }
+        </>
+    )
+}

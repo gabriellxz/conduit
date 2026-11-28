@@ -8,6 +8,13 @@ export function useGetArticles() {
   })
 }
 
+export function useArticlesFeed() {
+  return useQuery<ArticlesResponse>({
+    queryKey: ['articlesFeed'],
+    queryFn: articlesService.listArticlesFeed
+  })
+}
+
 export function useGetTags() {
     return useQuery<TagsResponse>({
         queryKey: ['tags'],

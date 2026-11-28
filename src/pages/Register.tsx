@@ -43,7 +43,7 @@ export default function Register() {
                     </div>
                     <div className="flex flex-col mb-5">
                         <label className="mb-1">Senha</label>
-                        <InputText {...register('password', { required: "Senha é obrigatório" })} type="password" />
+                        <InputText {...register('password', { required: "Senha é obrigatória" })} type="password" />
                     </div>
                     <Button text="Criar conta" className="bg-destaque text-destaque-suave rounded-4xl p-2 w-full font-semibold" />
                 </div>

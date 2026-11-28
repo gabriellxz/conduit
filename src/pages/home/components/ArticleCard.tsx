@@ -1,8 +1,8 @@
 import { CiHeart } from "react-icons/ci";
 import { FaRegUser } from "react-icons/fa";
-import type { Article } from "../types/article";
-import { formatDate } from "../utils/formatDate";
-import BadgeTag from "./BadgeTag";
+import type { Article } from "../../../types/article";
+import { formatDate } from "../../../utils/formatDate";
+import BadgeTag from "../../../components/BadgeTag";
 
 interface ArticleProps {
     data: Article;

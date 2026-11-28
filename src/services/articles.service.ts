@@ -16,6 +16,11 @@ export const articlesService = {
         return data;
     },
 
+    listArticlesFeed: async (): Promise<ArticlesResponse> => {
+        const { data } = await http.get<ArticlesResponse>('/articles/feed')
+        return data;
+    },
+
     listTags: async (): Promise<TagsResponse> => {
         const { data } = await http.get<TagsResponse>('/tags')
         return data;

@@ -1,14 +1,41 @@
 import { useMutation } from "@tanstack/react-query";
 import { usersServices } from "../services/users.service";
+import { toast } from "react-toastify";
+import { useAuthStore } from "../store/authStore";
+import { useNavigate } from "react-router-dom";
 
 export function useCreateUser() {
+    const navigate = useNavigate();
+    const setToken = useAuthStore((state) => state.setToken);
+
     const mutation = useMutation({
         mutationFn: usersServices.userRegister,
-        onSuccess: (data) => {
-            console.log(data);
+        onSuccess: data => {
+            toast.success("Usuário criado com sucesso");
+            setToken(data.data.user.token);
+            navigate("/")
         },
-        onError: (error) => {
-            console.log(error);
+        onError: () => {
+            toast.error("Erro ao criar usuário.")
+        }
+    })
+
+    return { mutation }
+}
+
+export function useLogin() {
+    const navigate = useNavigate();
+    const setToken = useAuthStore((state) => state.setToken);
+
+    const mutation = useMutation({
+        mutationFn: usersServices.login,
+        onSuccess: data => {
+            toast.success(`Bem-vindo, ${data.data.user.username}`);
+            setToken(data.data.user.token);
+            navigate("/");
+        },
+        onError: () => {
+            toast.error("Erro ao fazer login.")
         }
     })
 
