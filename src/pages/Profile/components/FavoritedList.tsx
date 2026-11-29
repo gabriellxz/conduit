@@ -9,7 +9,7 @@ import { Skeleton } from "@mui/material";
 export default function FavoritedList() {
 
     const user = useAuthStore((state) => state.user);
-    const { data, isLoading, error, refetch } = useGetArticles({ favorited: user?.username, limit: 10, offset: 0 });
+    const { data, isLoading, isFetching, error, refetch } = useGetArticles({ favorited: user?.username, limit: 10, offset: 0 });
 
     return (
         <>
@@ -46,8 +46,9 @@ export default function FavoritedList() {
                 >
                     <Button
                         fn={refetch}
-                        className="bg-destaque text-destaque-suave rounded-4xl p-2 font-semibold mt-5"
-                        text="Tentar novamente"
+                        className="bg-destaque text-destaque-suave rounded-4xl p-2 font-semibold mt-5 disabled:cursor-not-allowed disabled:opacity-60"
+                        text={isFetching ? "Tentando novamente..." : "Tentar novamente"}
+                        disabled={isFetching}
                     />
                 </CardMessage>
             }

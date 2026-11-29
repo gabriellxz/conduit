@@ -7,7 +7,7 @@ import Button from "../../../components/Button";
 
 export default function YourFeed() {
 
-    const { isLoading, data, error, refetch } = useArticlesFeed({limit: 10, offset: 0});
+    const { isLoading, isFetching, data, error, refetch } = useArticlesFeed({limit: 10, offset: 0});
 
     return (
         <>
@@ -44,8 +44,9 @@ export default function YourFeed() {
                 >
                     <Button
                         fn={refetch}
-                        className="bg-destaque text-destaque-suave rounded-4xl p-2 font-semibold mt-5"
-                        text="Tentar novamente"
+                        className="bg-destaque text-destaque-suave rounded-4xl p-2 font-semibold mt-5 disabled:cursor-not-allowed disabled:opacity-60"
+                        text={isFetching ? "Tentando novamente..." : "Tentar novamente"}
+                        disabled={isFetching}
                     />
                 </CardMessage>
             }

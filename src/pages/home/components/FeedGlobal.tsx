@@ -6,7 +6,7 @@ import CardMessage from "../../../components/CardMessage";
 import Button from "../../../components/Button";
 
 export default function FeedGlobal() {
-    const { data, isLoading, error, refetch } = useGetArticles({limit: 10, offset: 0});
+    const { data, isLoading, isFetching, error, refetch } = useGetArticles({limit: 10, offset: 0});
 
     return (
         <>
@@ -43,8 +43,9 @@ export default function FeedGlobal() {
                 >
                     <Button
                         fn={refetch}
-                        className="bg-destaque text-destaque-suave rounded-4xl p-2 font-semibold mt-5"
-                        text="Tentar novamente"
+                        className="bg-destaque text-destaque-suave rounded-4xl p-2 font-semibold mt-5 disabled:cursor-not-allowed disabled:opacity-60"
+                        text={isFetching ? "Tentando novamente..." : "Tentar novamente"}
+                        disabled={isFetching}
                     />
                 </CardMessage>
             }

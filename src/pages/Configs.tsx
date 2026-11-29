@@ -82,7 +82,11 @@ export default function Configs() {
                             {...register('password')}
                         />
                     </div>
-                    <Button text="Salvar alterações" className="bg-destaque text-destaque-suave rounded-4xl p-2 w-full font-semibold" />
+                    <Button
+                        text={mutation.isPending ? "Salvando..." : "Salvar alterações"}
+                        className="bg-destaque text-destaque-suave rounded-4xl p-2 w-full font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                        disabled={mutation.isPending}
+                    />
                 </div>
             </form>
         </div>

@@ -20,7 +20,7 @@ export default function ArticleDetails() {
     const user = useAuthStore((state) => state.user);
     const { slug = "" } = useParams();
 
-    const { data, isLoading, error, refetch } = useArticleDetail(slug);
+    const { data, isLoading, isFetching, error, refetch } = useArticleDetail(slug);
     const { mutation } = useCreateComment(slug);
 
     const { handleSubmit, register, reset } = useForm<Comment>();
@@ -44,8 +44,9 @@ export default function ArticleDetails() {
                         >
                             <Button
                                 fn={refetch}
-                                className="bg-destaque text-destaque-suave rounded-4xl p-2 font-semibold mt-5"
-                                text="Tentar novamente"
+                                className="bg-destaque text-destaque-suave rounded-4xl p-2 font-semibold mt-5 disabled:cursor-not-allowed disabled:opacity-60"
+                                text={isFetching ? "Tentando novamente..." : "Tentar novamente"}
+                                disabled={isFetching}
                             />
                         </CardMessage>
                     ) : data ? (
@@ -93,8 +94,9 @@ export default function ArticleDetails() {
                                                     className="bg-superficie w-full border-[0.5px] border-borda-campo p-3 rounded-2xl"
                                                 />
                                                 <Button
-                                                    text="Publicar comentário"
-                                                    className="bg-destaque text-destaque-suave rounded-4xl p-3 font-semibold"
+                                                    text={mutation.isPending ? "Publicando..." : "Publicar comentário"}
+                                                    className="bg-destaque text-destaque-suave rounded-4xl p-3 font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                                                    disabled={mutation.isPending}
                                                 />
                                             </form>
                                         )

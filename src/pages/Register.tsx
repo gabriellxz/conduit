@@ -52,7 +52,11 @@ export default function Register() {
                         <InputText {...register('password')} type="password" />
                         {errors.password && <span className="text-red-500 text-sm mt-1">{errors.password.message}</span>}
                     </div>
-                    <Button text="Criar conta" className="bg-destaque text-destaque-suave rounded-4xl p-2 w-full font-semibold" />
+                    <Button
+                        text={mutation.isPending ? "Criando conta..." : "Criar conta"}
+                        className="bg-destaque text-destaque-suave rounded-4xl p-2 w-full font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                        disabled={mutation.isPending}
+                    />
                 </div>
             </form>
         </div>

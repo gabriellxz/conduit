@@ -8,6 +8,7 @@ import Profile from './pages/Profile/Profile'
 import ArticleDetails from './pages/ArticleDetails/ArticleDetails'
 import NotFound from './pages/NotFound'
 import NewArticle from './pages/NewArticle'
+import ProtectedRoute from './components/ProtectedRoute'
 
 const router = createBrowserRouter([
   {
@@ -27,20 +28,25 @@ const router = createBrowserRouter([
         element: <Register />
       },
       {
-        path: "/configs",
-        element: <Configs />
-      },
-      {
-        path: "/profile",
-        element: <Profile />
-      },
-      {
         path: "/article/:slug",
         element: <ArticleDetails />
       },
       {
-        path: "/newArticle",
-        element: <NewArticle />
+        element: <ProtectedRoute />,
+        children: [
+          {
+            path: "configs",
+            element: <Configs />
+          },
+          {
+            path: "profile",
+            element: <Profile />
+          },
+          {
+            path: "newArticle",
+            element: <NewArticle />
+          }
+        ]
       },
       {
         path: "*",
