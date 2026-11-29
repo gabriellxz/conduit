@@ -7,12 +7,14 @@ import { useNavigate } from "react-router-dom";
 export function useCreateUser() {
     const navigate = useNavigate();
     const setToken = useAuthStore((state) => state.setToken);
+    const setUser = useAuthStore((state) => state.setUser);
 
     const mutation = useMutation({
         mutationFn: usersServices.userRegister,
         onSuccess: data => {
             toast.success("Usuário criado com sucesso");
             setToken(data.data.user.token);
+            setUser(data.data.user);
             navigate("/");
         },
         onError: () => {
@@ -26,12 +28,14 @@ export function useCreateUser() {
 export function useLogin() {
     const navigate = useNavigate();
     const setToken = useAuthStore((state) => state.setToken);
+    const setUser = useAuthStore((state) => state.setUser);
 
     const mutation = useMutation({
         mutationFn: usersServices.login,
         onSuccess: data => {
             toast.success(`Bem-vindo, ${data.data.user.username}`);
             setToken(data.data.user.token);
+            setUser(data.data.user);
             navigate("/");
         },
         onError: () => {

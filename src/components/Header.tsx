@@ -3,9 +3,13 @@ import { useTheme } from "../hooks/useTheme"
 import { IoMoonOutline } from "react-icons/io5";
 import Button from "./Button";
 import { useLocation, useNavigate } from "react-router-dom";
+import { useAuthStore } from "../store/authStore";
+import { FaRegUser } from "react-icons/fa";
 
 export default function Header() {
 
+    const token = useAuthStore((state) => state.token);
+    const user = useAuthStore((state) =>  state.user);
     const navigate = useNavigate();
     const location = useLocation();
     const { theme, toggle } = useTheme();
@@ -22,18 +26,51 @@ export default function Header() {
                     }
                     text="Início"
                 />
-                <Button
-                    fn={() => navigate("/login")}
-                    className={
-                        location.pathname === "/login" ? "bg-destaque-suave text-destaque rounded-4xl p-2" : "text-texto"
-                    }
-                    text="Entrar"
-                />
-                <Button
-                    fn={() => navigate("/register")}
-                    className="bg-destaque text-destaque-suave rounded-4xl p-2"
-                    text="Criar conta"
-                />
+                {
+                    token &&
+                    <Button
+                        fn={() => navigate("/newArticle")}
+                        className={
+                            location.pathname === "/newArticle" ? "bg-destaque-suave text-destaque rounded-4xl p-2" : "text-texto"
+                        }
+                        text="Novo artigo"
+                    />
+                }
+                {
+                    token &&
+                    <Button
+                        fn={() => navigate("/configs")}
+                        className={
+                            location.pathname === "/configs" ? "bg-destaque-suave text-destaque rounded-4xl p-2" : "text-texto"
+                        }
+                        text="Configurações"
+                    />
+                }
+                {
+                    token &&
+                    <div className="flex items-center gap-2 cursor-pointer select-none">
+                        <FaRegUser/>
+                        <p>{user?.username}</p>
+                    </div>
+                }
+                {
+                    !token &&
+                    <Button
+                        fn={() => navigate("/login")}
+                        className={
+                            location.pathname === "/login" ? "bg-destaque-suave text-destaque rounded-4xl p-2" : "text-texto"
+                        }
+                        text="Entrar"
+                    />
+                }
+                {
+                    !token &&
+                    <Button
+                        fn={() => navigate("/register")}
+                        className="bg-destaque text-destaque-suave rounded-4xl p-2"
+                        text="Criar conta"
+                    />
+                }
                 <button onClick={toggle}>
                     {isDark ? <MdOutlineWbSunny /> : <IoMoonOutline />}
                 </button>

@@ -55,6 +55,7 @@ export default function Home() {
 
                         {/*YOUR FEED*/}
                         {
+                            token &&
                             tab === 'feed' &&
                             <div className="mt-4">
                                 <YourFeed />
