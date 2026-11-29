@@ -1,4 +1,5 @@
 import { MdOutlineWbSunny } from "react-icons/md"
+import { FaRegUserCircle } from "react-icons/fa";
 import { useTheme } from "../hooks/useTheme"
 import { IoMoonOutline } from "react-icons/io5";
 import Button from "./Button";
@@ -16,7 +17,7 @@ export default function Header() {
 
     return (
         <header className="text-texto sm:flex md:justify-around sm:justify-between items-center p-5 sticky top-0 w-full bg-fundo border-b-[0.5px] border-texto-sec/20 z-10">
-            <p className="text-3xl font-display">conduit<span className="text-destaque">.</span></p>
+            <Link to="/" className="text-3xl font-display">conduit<span className="text-destaque">.</span></Link>
             <div className="flex items-center gap-5 flex-wrap font-semibold">
                 <Button
                     fn={() => navigate("/")}
@@ -48,7 +49,11 @@ export default function Header() {
                 {
                     token &&
                     <Link to="/profile" className="flex items-center gap-2 cursor-pointer select-none">
-                        <img src={user?.image ?? undefined} alt={user?.username} className="w-8 h-8 rounded-full"/>
+                        {user?.image ? (
+                            <img src={user.image} alt={user.username} className="w-8 h-8 rounded-full" />
+                        ) : (
+                            <FaRegUserCircle className="w-8 h-8" />
+                        )}
                         <p>{user?.username}</p>
                     </Link>
                 }

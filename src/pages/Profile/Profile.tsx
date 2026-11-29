@@ -4,6 +4,7 @@ import { useAuthStore } from "../../store/authStore"
 import ArticlesList from "./components/ArticlesList";
 import FavoritedList from "./components/FavoritedList";
 import { useNavigate } from "react-router-dom";
+import { FaRegUserCircle } from "react-icons/fa";
 
 export default function Profile() {
 
@@ -16,7 +17,13 @@ export default function Profile() {
             <div className="w-full xl:max-w-5xl">
                 <div className="flex items-center gap-5">
                     <div>
-                        <img src={user?.image ?? undefined} alt={user?.username} className="w-20 h-20 rounded-full" />
+                        {
+                            user?.image ? (
+                                <img src={user?.image ?? undefined} alt={user?.username} className="w-20 h-20 rounded-full" />
+                            ) : (
+                                <FaRegUserCircle className="w-20 h-20" />
+                            )
+                        }
                     </div>
                     <div className="flex flex-col gap-2">
                         <h1 className="font-display text-3xl">{user?.username}</h1>
