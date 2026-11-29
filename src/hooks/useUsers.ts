@@ -59,6 +59,9 @@ export function useEditUser() {
             setToken(data.data.user.token);
             setUser(data.data.user);
             navigate("/");
+        },
+        onError: () => {
+            toast.error("Erro ao editar o usuário.")
         }
     })
 

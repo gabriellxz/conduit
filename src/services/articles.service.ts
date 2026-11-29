@@ -17,6 +17,10 @@ export interface CommentsResponse {
     comments: Comment[];
 }
 
+export interface CommentResponse {
+    comment: Comment;
+}
+
 export const articlesService = {
     listArticles: async (params?: { tag?: string, author?: string, favorited?: string, limit: number, offset: number }): Promise<ArticlesResponse> => {
         const { data } = await http.get<ArticlesResponse>("/articles", { params })
@@ -41,5 +45,10 @@ export const articlesService = {
     getComments: async (slug: string): Promise<CommentsResponse> => {
         const { data } = await http.get<CommentsResponse>(`/articles/${slug}/comments`)
         return data
+    },
+
+    createComment: async (slug: string, data: Comment): Promise<Comment> => {
+        const { data: response } = await http.post<CommentResponse>(`/articles/${slug}/comments`, {comment: data})
+        return response.comment
     }
 }

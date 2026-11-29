@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom"
-import { useArticleDetail } from "../../hooks/useArticles";
+import { useArticleDetail, useCreateComment } from "../../hooks/useArticles";
 import { FaRegUserCircle } from "react-icons/fa";
 import { useAuthStore } from "../../store/authStore";
 import { formatDate } from "../../utils/formatDate";
@@ -10,6 +10,8 @@ import Button from "../../components/Button";
 import LoadingArticle from "./components/LoadingArticle";
 import ListComments from "./components/ListComments";
 import { useState } from "react";
+import { useForm } from "react-hook-form";
+import type { Comment } from "../../types/article";
 
 export default function ArticleDetails() {
 
@@ -19,6 +21,15 @@ export default function ArticleDetails() {
     const { slug = "" } = useParams();
 
     const { data, isLoading, error, refetch } = useArticleDetail(slug);
+    const { mutation } = useCreateComment(slug);
+
+    const { handleSubmit, register, reset } = useForm<Comment>();
+
+    function createComment(data: Comment) {
+        mutation.mutate(data, {
+            onSuccess: () => reset()
+        })
+    }
 
     return (
         <div className='xl:flex xl:justify-center'>
@@ -76,8 +87,9 @@ export default function ArticleDetails() {
                                                 <Link to="/login" className="text-destaque underline">Entre</Link> ou <Link to="/register" className="text-destaque underline">crie uma conta</Link> para comentar.
                                             </p>
                                         ) : (
-                                            <form>
+                                            <form onSubmit={handleSubmit(createComment)}>
                                                 <textarea
+                                                {...register('body')}
                                                     className="bg-superficie w-full border-[0.5px] border-borda-campo p-3 rounded-2xl"
                                                 />
                                                 <Button
