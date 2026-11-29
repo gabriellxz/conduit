@@ -9,9 +9,19 @@ import { useState } from 'react';
 export default function Home() {
 
     const token = useAuthStore((state) => state.token);
-    const [tab, setTab] = useState<'global' | 'feed'>('global');
+    const [tab, setTab] = useState<'global' | 'feed' | 'tag'>('global');
+    const [selectedTag, setSelectedTag] = useState<string | null>(null);
 
     const { data: dataTags } = useGetTags();
+
+    function selectTag(tag: string) {
+        setSelectedTag(tag);
+        setTab('tag');
+    }
+
+    const tabClass = (isActive: boolean) => isActive
+        ? "relative px-4 py-3 text-destaque after:absolute after:inset-x-0 after:-bottom-px after:h-1 after:rounded-sm after:bg-destaque after:content-['']"
+        : "px-4 py-3 text-texto-sec";
 
     return (
         <div className='xl:flex xl:justify-center'>
@@ -27,22 +37,39 @@ export default function Home() {
                 </div>
                 <div className="mt-12 md:flex md:gap-12 ">
                     <div className='w-full'>
-                        <div className='flex border-b-[0.5px] border-texto-sec/20 gap-3'>
+                        <div role="tablist" aria-label="Feeds de artigos" className='flex border-b-[0.5px] border-texto-sec/20 gap-3'>
                             {
                                 token &&
                                 <button
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={tab === 'feed'}
                                     onClick={() => setTab('feed')}
-                                    className={tab === 'feed' ? "relative px-4 py-3 text-destaque after:absolute after:inset-x-0 after:-bottom-px after:h-1 after:rounded-sm after:bg-destaque after:content-['']" : "text-texto-sec px-4 py-3"}
+                                    className={tabClass(tab === 'feed')}
                                 >
                                     Seu Feed
                                 </button>
                             }
                             <button
+                                type="button"
+                                role="tab"
+                                aria-selected={tab === 'global'}
                                 onClick={() => setTab('global')}
-                                className={tab === 'global' ? "relative px-4 py-3 text-destaque after:absolute after:inset-x-0 after:-bottom-px after:h-1 after:rounded-sm after:bg-destaque after:content-['']" : "text-texto-sec px-4 py-3"}
+                                className={tabClass(tab === 'global')}
                             >
                                 Global
                             </button>
+                            {selectedTag && (
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={tab === 'tag'}
+                                    onClick={() => setTab('tag')}
+                                    className={tabClass(tab === 'tag')}
+                                >
+                                    #{selectedTag}
+                                </button>
+                            )}
                         </div>
 
                         {/*FEED GLOBAL*/}
@@ -50,6 +77,12 @@ export default function Home() {
                             tab === 'global' &&
                             <div className="mt-4">
                                 <FeedGlobal />
+                            </div>
+                        }
+                        {
+                            tab === 'tag' && selectedTag &&
+                            <div className="mt-4">
+                                <FeedGlobal tag={selectedTag} />
                             </div>
                         }
 
@@ -68,7 +101,12 @@ export default function Home() {
 
                         <div className='text-texto-sec flex gap-2 flex-wrap mt-3'>
                             {dataTags?.tags?.map((tag: string, index: number) => (
-                                <BadgeTag tags={tag} key={index} />
+                                <BadgeTag
+                                    tags={tag}
+                                    key={index}
+                                    onClick={selectTag}
+                                    selected={selectedTag === tag}
+                                />
                             ))}
                         </div>
                     </div>

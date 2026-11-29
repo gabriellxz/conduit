@@ -5,8 +5,15 @@ import { useGetArticles } from "../../../hooks/useArticles";
 import CardMessage from "../../../components/CardMessage";
 import Button from "../../../components/Button";
 
-export default function FeedGlobal() {
-    const { data, isLoading, isFetching, error, refetch } = useGetArticles({limit: 10, offset: 0});
+interface FeedGlobalProps {
+    tag?: string
+}
+
+export default function FeedGlobal({ tag }: FeedGlobalProps) {
+    const params = tag
+        ? { tag, limit: 10, offset: 0 }
+        : { limit: 10, offset: 0 };
+    const { data, isLoading, isFetching, error, refetch } = useGetArticles(params);
 
     return (
         <>
