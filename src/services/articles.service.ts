@@ -1,13 +1,20 @@
 import { http } from '../lib/http'
-import type { Article } from '../types/article'
+import type { Article, Comment } from '../types/article'
 
 export interface ArticlesResponse {
     articles: Article[];
-    articlesCount: number;
 }
 
 export interface TagsResponse {
     tags: string[];
+}
+
+export interface ArticleResponse {
+    article: Article;
+}
+
+export interface CommentsResponse {
+    comments: Comment[];
 }
 
 export const articlesService = {
@@ -24,5 +31,15 @@ export const articlesService = {
     listTags: async (): Promise<TagsResponse> => {
         const { data } = await http.get<TagsResponse>('/tags')
         return data;
+    },
+
+    getArticle: async (slug: string): Promise<Article> => {
+        const { data } = await http.get<ArticleResponse>(`/articles/${slug}`)
+        return data.article
+    },
+
+    getComments: async (slug: string): Promise<CommentsResponse> => {
+        const { data } = await http.get<CommentsResponse>(`/articles/${slug}/comments`)
+        return data
     }
 }

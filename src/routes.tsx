@@ -5,6 +5,7 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import Configs from './pages/Configs'
 import Profile from './pages/Profile/Profile'
+import ArticleDetails from './pages/ArticleDetails/ArticleDetails'
 
 const router = createBrowserRouter([
   {
@@ -30,6 +31,10 @@ const router = createBrowserRouter([
       {
         path: "/profile",
         element: <Profile />
+      },
+      {
+        path: "/article/:slug",
+        element: <ArticleDetails />
       }
     ],
   },

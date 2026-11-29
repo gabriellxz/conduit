@@ -1,0 +1,102 @@
+import { Link, useParams } from "react-router-dom"
+import { useArticleDetail } from "../../hooks/useArticles";
+import { FaRegUserCircle } from "react-icons/fa";
+import { useAuthStore } from "../../store/authStore";
+import { formatDate } from "../../utils/formatDate";
+import BadgeTag from "../../components/BadgeTag";
+import Markdown from "react-markdown";
+import CardMessage from "../../components/CardMessage";
+import Button from "../../components/Button";
+import LoadingArticle from "./components/LoadingArticle";
+import ListComments from "./components/ListComments";
+import { useState } from "react";
+
+export default function ArticleDetails() {
+
+    const [commentsCount, setCommentsCount] = useState(0);
+    const token = useAuthStore((state) => state.token);
+    const user = useAuthStore((state) => state.user);
+    const { slug = "" } = useParams();
+
+    const { data, isLoading, error, refetch } = useArticleDetail(slug);
+
+    return (
+        <div className='xl:flex xl:justify-center'>
+            <div>
+                <div className="text-texto max-w-3xl px-5 py-8 border-b-[0.5px] border-texto-sec/20">
+                    {isLoading ? (
+                        <LoadingArticle />
+                    ) : error ? (
+                        <CardMessage
+                            text="Não foi possível carregar o artigo. Verifique sua conexão."
+                            className="flex justify-center border-2 border-dashed border-line border-perigo p-4 rounded-[18px]"
+                        >
+                            <Button
+                                fn={refetch}
+                                className="bg-destaque text-destaque-suave rounded-4xl p-2 font-semibold mt-5"
+                                text="Tentar novamente"
+                            />
+                        </CardMessage>
+                    ) : data ? (
+                        <>
+                            <div>
+                                <h1 className="font-display text-4xl">{data.title}</h1>
+                                <div className="mt-3">
+                                    <div className="flex items-center gap-2">
+                                        {user?.image ? (
+                                            <img src={user.image} alt={user.username} className="w-8 h-8 rounded-full" />
+                                        ) : (
+                                            <FaRegUserCircle className="w-8 h-8" />
+                                        )}
+                                        <div>
+                                            <p>{data.author.username}</p>
+                                            <p className="text-sm text-texto-sec">{formatDate(data.createdAt)}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="mt-8 whitespace-pre-wrap leading-relaxed">
+                                    <Markdown>{data.body}</Markdown>
+                                </div>
+                                <div className="mt-5 text-texto-sec flex gap-3 flex-wrap">
+                                    {data.tagList.map((tag: string, index: number) => (
+                                        <BadgeTag tags={tag} key={index} />
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="mt-3">
+                                <div>
+                                    <h1 className="font-display text-2xl">Comentários ({commentsCount})</h1>
+                                </div>
+
+                                <div className="mt-3">
+                                    {
+                                        !token ? (
+                                            <p>
+                                                <Link to="/login" className="text-destaque underline">Entre</Link> ou <Link to="/register" className="text-destaque underline">crie uma conta</Link> para comentar.
+                                            </p>
+                                        ) : (
+                                            <form>
+                                                <textarea
+                                                    className="bg-superficie w-full border-[0.5px] border-borda-campo p-3 rounded-2xl"
+                                                />
+                                                <Button
+                                                    text="Publicar comentário"
+                                                    className="bg-destaque text-destaque-suave rounded-4xl p-3 font-semibold"
+                                                />
+                                            </form>
+                                        )
+                                    }
+                                </div>
+                            </div>
+
+                            <div className="mt-5">
+                                <ListComments user={user} onCountChange={setCommentsCount} />
+                            </div>
+                        </>
+                    ) : null}
+                </div>
+            </div>
+        </div>
+    )
+}

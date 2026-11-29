@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import { articlesService, type ArticlesResponse, type TagsResponse } from '../services/articles.service'
+import { articlesService, type ArticlesResponse, type CommentsResponse, type TagsResponse } from '../services/articles.service'
+import type { Article } from '../types/article'
 
 export function useGetArticles(params?: { tag?: string, author?: string, favorited?: string, limit: number, offset: number }) {
   return useQuery<ArticlesResponse>({
@@ -19,5 +20,21 @@ export function useGetTags() {
   return useQuery<TagsResponse>({
     queryKey: ['tags'],
     queryFn: articlesService.listTags
+  })
+}
+
+export function useArticleDetail(slug: string) {
+  return useQuery<Article>({
+    queryKey: ["articleDetail", slug],
+    queryFn: () => articlesService.getArticle(slug),
+    enabled: Boolean(slug),
+  })
+}
+
+export function useGetComments(slug: string) {
+  return useQuery<CommentsResponse>({
+    queryKey: ["comment", slug],
+    queryFn: () => articlesService.getComments(slug),
+    enabled: Boolean(slug)
   })
 }

@@ -3,6 +3,7 @@ import { FaRegUser } from "react-icons/fa";
 import type { Article } from "../types/article";
 import { formatDate } from "../utils/formatDate";
 import BadgeTag from "../components/BadgeTag";
+import { Link } from "react-router-dom";
 
 interface ArticleProps {
     data: Article;
@@ -26,9 +27,9 @@ export default function ArticleCard({ data }: ArticleProps) {
             </div>
 
             <div className="mt-3">
-                <h1 className="font-display text-2xl">
+                <Link to={`/article/${data.slug}`} className="font-display text-2xl">
                     {data.title}
-                </h1>
+                </Link>
                 <p className="mt-2 text-sm text-texto-sec">
                     {data.description}
                 </p>

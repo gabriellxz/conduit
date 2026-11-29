@@ -18,11 +18,11 @@ export default function Header() {
     return (
         <header className="text-texto sm:flex md:justify-around sm:justify-between items-center p-5 sticky top-0 w-full bg-fundo border-b-[0.5px] border-texto-sec/20 z-10">
             <Link to="/" className="text-3xl font-display">conduit<span className="text-destaque">.</span></Link>
-            <div className="flex items-center gap-5 flex-wrap font-semibold">
+            <div className="flex items-center gap-2 flex-wrap font-semibold">
                 <Button
                     fn={() => navigate("/")}
                     className={
-                        location.pathname === "/" ? "bg-destaque-suave text-destaque rounded-4xl p-2" : "text-texto"
+                        location.pathname === "/" ? "bg-destaque-suave text-destaque rounded-4xl p-2" : "text-texto p-2"
                     }
                     text="Início"
                 />
@@ -31,7 +31,7 @@ export default function Header() {
                     <Button
                         fn={() => navigate("/newArticle")}
                         className={
-                            location.pathname === "/newArticle" ? "bg-destaque-suave text-destaque rounded-4xl p-2" : "text-texto"
+                            location.pathname === "/newArticle" ? "bg-destaque-suave text-destaque rounded-4xl p-2" : "text-texto p-2"
                         }
                         text="Novo artigo"
                     />
@@ -41,7 +41,7 @@ export default function Header() {
                     <Button
                         fn={() => navigate("/configs")}
                         className={
-                            location.pathname === "/configs" ? "bg-destaque-suave text-destaque rounded-4xl p-2" : "text-texto"
+                            location.pathname === "/configs" ? "bg-destaque-suave text-destaque rounded-4xl p-2" : "text-texto p-2"
                         }
                         text="Configurações"
                     />
@@ -62,7 +62,7 @@ export default function Header() {
                     <Button
                         fn={() => navigate("/login")}
                         className={
-                            location.pathname === "/login" ? "bg-destaque-suave text-destaque rounded-4xl p-2" : "text-texto"
+                            location.pathname === "/login" ? "bg-destaque-suave text-destaque rounded-4xl p-2" : "text-texto p-2"
                         }
                         text="Entrar"
                     />
