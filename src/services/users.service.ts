@@ -1,5 +1,5 @@
 import { http } from "../lib/http"
-import type { AuthUser, AuthUserResponse, User, UserLogin } from "../types/user";
+import type { AuthUser, AuthUserResponse, PublicProfile, PublicProfileResponse, User, UserLogin } from "../types/user";
 
 export const usersServices = {
     userRegister: async (data: User) => {
@@ -20,5 +20,10 @@ export const usersServices = {
     getProfile: async (): Promise<AuthUser> => {
         const { data } = await http.get<AuthUserResponse>("/user")
         return data.user;
+    },
+
+    getProfileByUsername: async (username: string): Promise<PublicProfile> => {
+        const { data } = await http.get<PublicProfileResponse>(`/profiles/${encodeURIComponent(username)}`)
+        return data.profile;
     }
 }

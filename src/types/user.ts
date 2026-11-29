@@ -20,3 +20,14 @@ export interface AuthUser extends User {
 export interface AuthUserResponse {
   user: AuthUser
 }
+
+export interface PublicProfile {
+  username: string
+  bio: string | null
+  image: string | null
+  following: boolean
+}
+
+export interface PublicProfileResponse {
+  profile: PublicProfile
+}

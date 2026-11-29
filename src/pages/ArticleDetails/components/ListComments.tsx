@@ -4,7 +4,7 @@ import type { Comment } from "../../../types/article";
 import type { AuthUser } from "../../../types/user";
 import { formatDate } from "../../../utils/formatDate";
 import { FaRegUserCircle } from "react-icons/fa";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import Button from "../../../components/Button";
 import ConfirmationDialog from "../../../components/ConfirmationDialog";
 
@@ -58,7 +58,9 @@ export default function ListComments({ user, onCountChange }: ListCommentsProps)
                                     <FaRegUserCircle className="w-8 h-8" />
                                 )}
                                 <div>
-                                    <p>{c.author.username}</p>
+                                    <Link to={`/profile/${encodeURIComponent(c.author.username)}`} className="hover:text-destaque">
+                                        {c.author.username}
+                                    </Link>
                                     <p className="text-sm text-texto-sec">{formatDate(c.createdAt)}</p>
                                 </div>
                             </div>

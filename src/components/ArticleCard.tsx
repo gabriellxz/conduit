@@ -16,7 +16,9 @@ export default function ArticleCard({ data }: ArticleProps) {
                 <div className="flex gap-3 items-center">
                     <FaRegUser size={28} />
                     <div>
-                        <p>{data.author.username}</p>
+                        <Link to={`/profile/${encodeURIComponent(data.author.username)}`} className="hover:text-destaque">
+                            {data.author.username}
+                        </Link>
                         <p className="text-sm text-texto-sec">{formatDate(data.createdAt)}</p>
                     </div>
                 </div>

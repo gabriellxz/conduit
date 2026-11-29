@@ -3,14 +3,62 @@ import Button from "../../components/Button";
 import { useAuthStore } from "../../store/authStore"
 import ArticlesList from "./components/ArticlesList";
 import FavoritedList from "./components/FavoritedList";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { FaRegUserCircle } from "react-icons/fa";
+import { useGetProfile, useGetPublicProfile } from "../../hooks/useUsers";
+import CardMessage from "../../components/CardMessage";
 
 export default function Profile() {
 
     const navigate = useNavigate();
-    const user = useAuthStore((state) => state.user);
+    const storedUser = useAuthStore((state) => state.user);
+    const { username } = useParams();
+    const currentProfileQuery = useGetProfile();
+    const publicProfileQuery = useGetPublicProfile(username ?? "");
+    const currentUser = currentProfileQuery.data ?? storedUser;
+    const profile = username ? publicProfileQuery.data : currentUser;
+    const isLoading = username
+        ? publicProfileQuery.isLoading
+        : currentProfileQuery.isLoading && !storedUser;
+    const error = username
+        ? publicProfileQuery.error
+        : currentProfileQuery.error && !storedUser
+            ? currentProfileQuery.error
+            : null;
+    const isFetching = username ? publicProfileQuery.isFetching : currentProfileQuery.isFetching;
     const [tab, setTab] = useState<'article' | 'favorited'>('article');
+
+    function retryProfile() {
+        if (username) {
+            void publicProfileQuery.refetch();
+        } else {
+            void currentProfileQuery.refetch();
+        }
+    }
+
+    if (isLoading) {
+        return <p role="status" className="text-center text-texto-sec">Carregando perfil...</p>;
+    }
+
+    if (error || !profile) {
+        return (
+            <CardMessage
+                text={username ? "Não foi possível carregar este perfil." : "Não foi possível carregar seu perfil."}
+                className="flex justify-center border-2 border-dashed border-line border-perigo p-4 rounded-[18px]"
+            >
+                {error && (
+                    <Button
+                        fn={retryProfile}
+                        text={isFetching ? "Tentando novamente..." : "Tentar novamente"}
+                        className="bg-destaque text-destaque-suave rounded-4xl p-2 font-semibold mt-5 disabled:cursor-not-allowed disabled:opacity-60"
+                        disabled={isFetching}
+                    />
+                )}
+            </CardMessage>
+        );
+    }
+
+    const isOwnProfile = currentUser?.username === profile.username;
 
     return (
         <div className='xl:flex xl:justify-center'>
@@ -18,21 +66,23 @@ export default function Profile() {
                 <div className="flex items-center gap-5">
                     <div>
                         {
-                            user?.image ? (
-                                <img src={user?.image ?? undefined} alt={user?.username} className="w-20 h-20 rounded-full" />
+                            profile.image ? (
+                                <img src={profile.image} alt={profile.username} className="w-20 h-20 rounded-full" />
                             ) : (
                                 <FaRegUserCircle className="w-20 h-20" />
                             )
                         }
                     </div>
                     <div className="flex flex-col gap-2">
-                        <h1 className="font-display text-3xl">{user?.username}</h1>
-                        <p className="text-texto-sec">{user?.bio}</p>
-                        <Button
-                            fn={() => navigate("/configs")}
-                            text="Editar perfil"
-                            className="text-destaque rounded-4xl p-1 border border-destaque"
-                        />
+                        <h1 className="font-display text-3xl">{profile.username}</h1>
+                        {profile.bio && <p className="text-texto-sec">{profile.bio}</p>}
+                        {isOwnProfile && (
+                            <Button
+                                fn={() => navigate("/configs")}
+                                text="Editar perfil"
+                                className="text-destaque rounded-4xl p-1 border border-destaque"
+                            />
+                        )}
                     </div>
                 </div>
 
@@ -56,14 +106,14 @@ export default function Profile() {
                 {
                     tab === "article" &&
                     <div className="mt-4">
-                        <ArticlesList />
+                        <ArticlesList username={profile.username} />
                     </div>
                 }
 
                 {
                     tab === "favorited" &&
                     <div className="mt-4">
-                        <FavoritedList />
+                        <FavoritedList username={profile.username} />
                     </div>
                 }
             </div>

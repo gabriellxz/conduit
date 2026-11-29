@@ -32,6 +32,10 @@ const router = createBrowserRouter([
         element: <ArticleDetails />
       },
       {
+        path: "profile/:username",
+        element: <Profile />
+      },
+      {
         element: <ProtectedRoute />,
         children: [
           {

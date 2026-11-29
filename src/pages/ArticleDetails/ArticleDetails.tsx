@@ -64,7 +64,9 @@ export default function ArticleDetails() {
                                             <FaRegUserCircle className="w-8 h-8" />
                                         )}
                                         <div>
-                                            <p>{data.author.username}</p>
+                                            <Link to={`/profile/${encodeURIComponent(data.author.username)}`} className="hover:text-destaque">
+                                                {data.author.username}
+                                            </Link>
                                             <p className="text-sm text-texto-sec">{formatDate(data.createdAt)}</p>
                                         </div>
                                     </div>

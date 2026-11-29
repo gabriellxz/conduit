@@ -1,15 +1,16 @@
 import { useGetArticles } from "../../../hooks/useArticles";
-import { useAuthStore } from "../../../store/authStore";
 import type { Article } from "../../../types/article";
 import { Skeleton } from "@mui/material";
 import ArticleCard from "../../../components/ArticleCard";
 import CardMessage from "../../../components/CardMessage";
 import Button from "../../../components/Button";
 
-export default function ArticlesList() {
+interface ArticlesListProps {
+    username: string
+}
 
-    const user = useAuthStore((state) => state.user);
-    const { data, isLoading, isFetching, error, refetch } = useGetArticles({ author: user?.username, limit: 10, offset: 0 });
+export default function ArticlesList({ username }: ArticlesListProps) {
+    const { data, isLoading, isFetching, error, refetch } = useGetArticles({ author: username, limit: 10, offset: 0 });
 
     return (
         <>

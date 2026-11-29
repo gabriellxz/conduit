@@ -2,14 +2,15 @@ import ArticleCard from "../../../components/ArticleCard";
 import Button from "../../../components/Button";
 import CardMessage from "../../../components/CardMessage";
 import { useGetArticles } from "../../../hooks/useArticles";
-import { useAuthStore } from "../../../store/authStore";
 import type { Article } from "../../../types/article";
 import { Skeleton } from "@mui/material";
 
-export default function FavoritedList() {
+interface FavoritedListProps {
+    username: string
+}
 
-    const user = useAuthStore((state) => state.user);
-    const { data, isLoading, isFetching, error, refetch } = useGetArticles({ favorited: user?.username, limit: 10, offset: 0 });
+export default function FavoritedList({ username }: FavoritedListProps) {
+    const { data, isLoading, isFetching, error, refetch } = useGetArticles({ favorited: username, limit: 10, offset: 0 });
 
     return (
         <>

@@ -3,7 +3,7 @@ import { usersServices } from "../services/users.service";
 import { toast } from "react-toastify";
 import { useAuthStore } from "../store/authStore";
 import { useLocation, useNavigate } from "react-router-dom";
-import type { AuthUser } from "../types/user";
+import type { AuthUser, PublicProfile } from "../types/user";
 
 function getRedirectPath(state: unknown): string {
     if (!state || typeof state !== "object" || !("from" in state)) return "/";
@@ -94,5 +94,13 @@ export function useGetProfile() {
         queryFn: usersServices.getProfile,
         enabled: Boolean(token),
         retry: false
+    })
+}
+
+export function useGetPublicProfile(username: string) {
+    return useQuery<PublicProfile>({
+        queryKey: ["profile", username],
+        queryFn: () => usersServices.getProfileByUsername(username),
+        enabled: Boolean(username)
     })
 }
