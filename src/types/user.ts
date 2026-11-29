@@ -9,7 +9,7 @@ export interface UserLogin {
   password: string;
 }
 
-export interface AuthUser {
+export interface AuthUser extends User {
   username: string
   email: string
   token: string
