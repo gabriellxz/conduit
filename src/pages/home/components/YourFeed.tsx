@@ -40,7 +40,7 @@ export default function YourFeed() {
                 error &&
                 <CardMessage
                     text="Algo deu errado. Verifique sua conexão."
-                    className="flex justify-center border-2 border-dashed border-line border-perigo p-4 rounded-[18px]"
+                    className="flex justify-center border-2 border-dashed border-line border-perigo p-4 rounded-[18px] mb-5"
                 >
                     <Button
                         fn={refetch}
@@ -51,11 +51,11 @@ export default function YourFeed() {
             }
 
             {
-                data?.articles?.length === 0 &&
+                !error && data?.articles?.length === 0 &&
                 <CardMessage
                     text="Seu feed está vazio."
                     textSec="Siga autores nas páginas dos artigos para ver o que eles publicam aqui."
-                    className="flex justify-center border-2 border-dashed border-line border-borda-campo p-4 rounded-[18px]"
+                    className="flex justify-center border-2 border-dashed border-line border-borda-campo p-4 rounded-[18px] mb-5"
                 />
             }
         </>
