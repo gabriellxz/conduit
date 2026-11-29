@@ -45,12 +45,7 @@ export function useCreateComment(slug: string) {
 
   const mutation = useMutation({
     mutationFn: (data: Comment) => articlesService.createComment(slug, data),
-    onSuccess: (comment) => {
-      queryClient.setQueryData<CommentsResponse>(["comment", slug], (current) =>
-        current
-          ? { comments: [...current.comments, comment] }
-          : { comments: [comment] }
-      )
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["comment", slug] })
       toast.success("Comentário publicado com sucesso!");
     },
