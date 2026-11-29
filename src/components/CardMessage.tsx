@@ -11,10 +11,10 @@ export default function CardMessage({ children, className, text, textSec }: Card
     return (
         <div className={className}>
             <div>
-                <p className="text-texto-sec">
+                <p className={textSec ? "text-texto-sec text-center font-semibold mb-3" : "text-texto-sec"}>
                     {text}
                 </p>
-                <p className="text-texto-sec">
+                <p className="text-texto-sec text-center">
                     {textSec}
                 </p>
                 <div className="flex justify-center">

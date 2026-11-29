@@ -11,13 +11,13 @@ export interface TagsResponse {
 }
 
 export const articlesService = {
-    listArticles: async (): Promise<ArticlesResponse> => {
-        const { data } = await http.get<ArticlesResponse>('/articles')
+    listArticles: async (params?: { tag?: string, author?: string, favorited?: string, limit: number, offset: number }): Promise<ArticlesResponse> => {
+        const { data } = await http.get<ArticlesResponse>("/articles", { params })
         return data;
     },
 
-    listArticlesFeed: async (): Promise<ArticlesResponse> => {
-        const { data } = await http.get<ArticlesResponse>('/articles/feed')
+    listArticlesFeed: async (params?: { tag?: string, author?: string, limit: number, offset: number }): Promise<ArticlesResponse> => {
+        const { data } = await http.get<ArticlesResponse>('/articles/feed', { params })
         return data;
     },
 

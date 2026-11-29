@@ -32,14 +32,14 @@ export default function Home() {
                                 token &&
                                 <button
                                     onClick={() => setTab('feed')}
-                                    className={tab === 'feed' ? "relative px-4 py-3 text-destaque after:absolute after:inset-x-0 after:-bottom-px after:h-1 after:rounded-sm after:bg-destaque after:content-['']" : "text-texto-sec"}
+                                    className={tab === 'feed' ? "relative px-4 py-3 text-destaque after:absolute after:inset-x-0 after:-bottom-px after:h-1 after:rounded-sm after:bg-destaque after:content-['']" : "text-texto-sec px-4 py-3"}
                                 >
                                     Seu Feed
                                 </button>
                             }
                             <button
                                 onClick={() => setTab('global')}
-                                className={tab === 'global' ? "relative px-4 py-3 text-destaque after:absolute after:inset-x-0 after:-bottom-px after:h-1 after:rounded-sm after:bg-destaque after:content-['']" : "text-texto-sec"}
+                                className={tab === 'global' ? "relative px-4 py-3 text-destaque after:absolute after:inset-x-0 after:-bottom-px after:h-1 after:rounded-sm after:bg-destaque after:content-['']" : "text-texto-sec px-4 py-3"}
                             >
                                 Global
                             </button>

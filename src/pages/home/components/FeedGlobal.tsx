@@ -1,12 +1,12 @@
 import type { Article } from "../../../types/article";
 import { Skeleton } from "@mui/material";
-import ArticleCard from "./ArticleCard";
+import ArticleCard from "../../../components/ArticleCard";
 import { useGetArticles } from "../../../hooks/useArticles";
 import CardMessage from "../../../components/CardMessage";
 import Button from "../../../components/Button";
 
 export default function FeedGlobal() {
-    const { data, isLoading, error, refetch } = useGetArticles();
+    const { data, isLoading, error, refetch } = useGetArticles({limit: 10, offset: 0});
 
     return (
         <>

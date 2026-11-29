@@ -2,7 +2,7 @@ import { MdOutlineWbSunny } from "react-icons/md"
 import { useTheme } from "../hooks/useTheme"
 import { IoMoonOutline } from "react-icons/io5";
 import Button from "./Button";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
 
 export default function Header() {
@@ -15,7 +15,7 @@ export default function Header() {
     const isDark = theme === "dark"
 
     return (
-        <header className="text-texto sm:flex md:justify-around sm:justify-between items-center p-5 fixed w-full bg-fundo border-b-[0.5px] border-texto-sec/20 z-10">
+        <header className="text-texto sm:flex md:justify-around sm:justify-between items-center p-5 sticky top-0 w-full bg-fundo border-b-[0.5px] border-texto-sec/20 z-10">
             <p className="text-3xl font-display">conduit<span className="text-destaque">.</span></p>
             <div className="flex items-center gap-5 flex-wrap font-semibold">
                 <Button
@@ -47,10 +47,10 @@ export default function Header() {
                 }
                 {
                     token &&
-                    <div className="flex items-center gap-2 cursor-pointer select-none">
+                    <Link to="/profile" className="flex items-center gap-2 cursor-pointer select-none">
                         <img src={user?.image ?? undefined} alt={user?.username} className="w-8 h-8 rounded-full"/>
                         <p>{user?.username}</p>
-                    </div>
+                    </Link>
                 }
                 {
                     !token &&

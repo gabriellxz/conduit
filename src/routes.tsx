@@ -4,6 +4,7 @@ import Home from './pages/home/Home'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Configs from './pages/Configs'
+import Profile from './pages/Profile/Profile'
 
 const router = createBrowserRouter([
   {
@@ -25,6 +26,10 @@ const router = createBrowserRouter([
       {
         path: "/configs",
         element: <Configs />
+      },
+      {
+        path: "/profile",
+        element: <Profile />
       }
     ],
   },

@@ -1,5 +1,5 @@
 import { Skeleton } from "@mui/material";
-import ArticleCard from "./ArticleCard";
+import ArticleCard from "../../../components/ArticleCard";
 import type { Article } from "../../../types/article";
 import { useArticlesFeed } from "../../../hooks/useArticles";
 import CardMessage from "../../../components/CardMessage";
@@ -7,7 +7,7 @@ import Button from "../../../components/Button";
 
 export default function YourFeed() {
 
-    const { isLoading, data, error, refetch } = useArticlesFeed();
+    const { isLoading, data, error, refetch } = useArticlesFeed({limit: 10, offset: 0});
 
     return (
         <>
