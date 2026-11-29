@@ -7,6 +7,7 @@ import Configs from './pages/Configs'
 import Profile from './pages/Profile/Profile'
 import ArticleDetails from './pages/ArticleDetails/ArticleDetails'
 import NotFound from './pages/NotFound'
+import NewArticle from './pages/NewArticle'
 
 const router = createBrowserRouter([
   {
@@ -36,6 +37,10 @@ const router = createBrowserRouter([
       {
         path: "/article/:slug",
         element: <ArticleDetails />
+      },
+      {
+        path: "/newArticle",
+        element: <NewArticle />
       },
       {
         path: "*",

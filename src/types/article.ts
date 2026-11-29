@@ -11,6 +11,13 @@ export interface Article {
   author: Author
 } 
 
+export interface NewArticlePayload {
+  title: string
+  description: string
+  body: string
+  tagList: string[]
+}
+
 export interface Author {
   username: string
   bio: string

@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useNavigate } from 'react-router-dom'
 import { articlesService, type ArticlesResponse, type CommentsResponse, type TagsResponse } from '../services/articles.service'
-import type { Article, Comment } from '../types/article'
+import type { Article, Comment, NewArticlePayload } from '../types/article'
 import { toast } from 'react-toastify'
 
 export function useGetArticles(params?: { tag?: string, author?: string, favorited?: string, limit: number, offset: number }) {
@@ -30,6 +31,26 @@ export function useArticleDetail(slug: string) {
     queryFn: () => articlesService.getArticle(slug),
     enabled: Boolean(slug),
   })
+}
+
+export function useCreateArticle() {
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
+
+  const mutation = useMutation({
+    mutationFn: (article: NewArticlePayload) => articlesService.createArticle(article),
+    onSuccess: (article) => {
+      queryClient.invalidateQueries({ queryKey: ['articles'] })
+      queryClient.invalidateQueries({ queryKey: ['articlesFeed'] })
+      toast.success("Artigo publicado com sucesso!")
+      navigate(`/article/${article.slug}`)
+    },
+    onError: () => {
+      toast.error("Não foi possível publicar o artigo. Tente novamente.")
+    }
+  })
+
+  return { mutation }
 }
 
 export function useGetComments(slug: string) {
