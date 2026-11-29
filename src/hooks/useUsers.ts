@@ -45,3 +45,21 @@ export function useLogin() {
 
     return { mutation }
 }
+
+export function useEditUser() {
+    const navigate = useNavigate();
+    const setToken = useAuthStore((state) => state.setToken);
+    const setUser = useAuthStore((state) => state.setUser);
+
+    const mutation = useMutation({
+        mutationFn: usersServices.editUser,
+        onSuccess: data => {
+            toast.success("Usuário editado com sucesso!");
+            setToken(data.data.user.token);
+            setUser(data.data.user);
+            navigate("/");
+        }
+    })
+
+    return { mutation }
+}

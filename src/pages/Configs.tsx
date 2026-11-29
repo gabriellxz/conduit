@@ -4,19 +4,22 @@ import Button from "../components/Button";
 import { useAuthStore } from "../store/authStore";
 import { useNavigate } from "react-router-dom";
 import type { AuthUser } from "../types/user";
+import { useEditUser } from "../hooks/useUsers";
 
 export default function Configs() {
 
     const rmToken = useAuthStore((state) => state.clearToken);
     const user = useAuthStore((state) => state.user);
     const navigate = useNavigate();
+    const { mutation } = useEditUser();
 
-    const { register } = useForm<AuthUser>({
-        defaultValues:{
+    const { register, handleSubmit, reset } = useForm<AuthUser>({
+        defaultValues: {
             bio: user?.bio,
             email: user?.email,
             image: user?.image,
-            username: user?.username
+            username: user?.username,
+            password: user?.password
         }
     });
 
@@ -25,12 +28,18 @@ export default function Configs() {
         navigate("/");
     }
 
+    function saveUser(data: AuthUser) {
+        mutation.mutate(data, {
+            onSuccess: () => reset()
+        })
+    }
+
     return (
         <div className="flex justify-center">
-            <form className="text-texto max-w-115 w-full" onSubmit={(event) => event.preventDefault()}>
+            <form className="text-texto max-w-115 w-full" onSubmit={handleSubmit(saveUser)}>
                 <div className="flex items-center justify-between">
                     <h1 className="font-display text-[2.2rem]">Configurações</h1>
-                    <Button 
+                    <Button
                         className="text-perigo rounded-4xl px-2 py-1 font-semibold border border-perigo"
                         text="Sair"
                         fn={logout}
@@ -56,6 +65,7 @@ export default function Configs() {
                         <label className="mb-1">Bio</label>
                         <textarea
                             className="bg-superficie border-[0.5px] border-borda-campo p-3 rounded-2xl"
+                            {...register("bio")}
                         />
                     </div>
                     <div className="flex flex-col mb-5">

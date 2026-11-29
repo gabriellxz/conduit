@@ -1,5 +1,5 @@
 import { http } from "../lib/http"
-import type { AuthUserResponse, User, UserLogin } from "../types/user";
+import type { AuthUser, AuthUserResponse, User, UserLogin } from "../types/user";
 
 export const usersServices = {
     userRegister: async (data: User) => {
@@ -9,6 +9,11 @@ export const usersServices = {
 
     login: async (data: UserLogin) => {
         const response = await http.post<AuthUserResponse>("/users/login", {user: data})
+        return response;
+    },
+
+    editUser: async (data: AuthUser) => {
+        const response = await http.put<AuthUserResponse>("/user", {user: data})
         return response;
     }
 }

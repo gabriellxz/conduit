@@ -4,7 +4,6 @@ import { IoMoonOutline } from "react-icons/io5";
 import Button from "./Button";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
-import { FaRegUser } from "react-icons/fa";
 
 export default function Header() {
 
@@ -49,7 +48,7 @@ export default function Header() {
                 {
                     token &&
                     <div className="flex items-center gap-2 cursor-pointer select-none">
-                        <FaRegUser/>
+                        <img src={user?.image ?? undefined} alt={user?.username} className="w-8 h-8 rounded-full"/>
                         <p>{user?.username}</p>
                     </div>
                 }

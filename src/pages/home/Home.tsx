@@ -34,14 +34,14 @@ export default function Home() {
                                     onClick={() => setTab('feed')}
                                     className={tab === 'feed' ? "relative px-4 py-3 text-destaque after:absolute after:inset-x-0 after:-bottom-px after:h-1 after:rounded-sm after:bg-destaque after:content-['']" : "text-texto-sec"}
                                 >
-                                    Your Feed
+                                    Seu Feed
                                 </button>
                             }
                             <button
                                 onClick={() => setTab('global')}
                                 className={tab === 'global' ? "relative px-4 py-3 text-destaque after:absolute after:inset-x-0 after:-bottom-px after:h-1 after:rounded-sm after:bg-destaque after:content-['']" : "text-texto-sec"}
                             >
-                                Global Feed
+                                Global
                             </button>
                         </div>
 
