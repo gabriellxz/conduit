@@ -1,8 +1,9 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { usersServices } from "../services/users.service";
 import { toast } from "react-toastify";
 import { useAuthStore } from "../store/authStore";
 import { useNavigate } from "react-router-dom";
+import type { AuthUser } from "../types/user";
 
 export function useCreateUser() {
     const navigate = useNavigate();
@@ -62,4 +63,15 @@ export function useEditUser() {
     })
 
     return { mutation }
+}
+
+export function useGetProfile() {
+    const token = useAuthStore((state) => state.token);
+
+    return useQuery<AuthUser>({
+        queryKey: ['user'],
+        queryFn: usersServices.getProfile,
+        enabled: Boolean(token),
+        retry: false
+    })
 }

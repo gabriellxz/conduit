@@ -8,7 +8,7 @@ import { useEditUser } from "../hooks/useUsers";
 
 export default function Configs() {
 
-    const rmToken = useAuthStore((state) => state.clearToken);
+    const clearAuth = useAuthStore((state) => state.clearAuth);
     const user = useAuthStore((state) => state.user);
     const navigate = useNavigate();
     const { mutation } = useEditUser();
@@ -24,7 +24,7 @@ export default function Configs() {
     });
 
     function logout() {
-        rmToken();
+        clearAuth();
         navigate("/");
     }
 

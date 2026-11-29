@@ -15,5 +15,10 @@ export const usersServices = {
     editUser: async (data: AuthUser) => {
         const response = await http.put<AuthUserResponse>("/user", {user: data})
         return response;
+    },
+
+    getProfile: async (): Promise<AuthUser> => {
+        const { data } = await http.get<AuthUserResponse>("/user")
+        return data.user;
     }
 }
