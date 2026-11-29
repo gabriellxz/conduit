@@ -2,11 +2,23 @@ import InputText from "../components/InputText";
 import Button from "../components/Button";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useCreateArticle } from "../hooks/useArticles";
+import { Link, Navigate, useParams } from "react-router-dom";
+import { useEffect } from "react";
+import { useAuthStore } from "../store/authStore";
+import { useCreateArticle, useArticleDetail, useUpdateArticle } from "../hooks/useArticles";
+import { useGetProfile } from "../hooks/useUsers";
 import { newArticleSchema, type NewArticleFormData } from "../schemas/article";
 
 export default function NewArticle() {
-    const { mutation } = useCreateArticle();
+    const { slug } = useParams();
+    const isEditing = Boolean(slug);
+    const storedUser = useAuthStore((state) => state.user);
+    const { data: profile, isLoading: isProfileLoading } = useGetProfile();
+    const user = profile ?? storedUser;
+    const { data: article, isLoading: isArticleLoading, error: articleError } = useArticleDetail(slug ?? "");
+    const { mutation: createMutation } = useCreateArticle();
+    const { mutation: updateMutation } = useUpdateArticle(slug ?? "");
+    const isSubmitting = isEditing ? updateMutation.isPending : createMutation.isPending;
     const {
         register,
         handleSubmit,
@@ -22,28 +34,58 @@ export default function NewArticle() {
         }
     });
 
+    useEffect(() => {
+        if (!article) return;
+        reset({
+            title: article.title,
+            description: article.description,
+            body: article.body,
+            tags: article.tagList.join(", ")
+        });
+    }, [article, reset]);
+
     function submit(data: NewArticleFormData) {
         const tagList = data.tags
             .split(",")
             .map((tag) => tag.trim())
             .filter(Boolean);
 
-        mutation.mutate(
-            {
-                title: data.title,
-                description: data.description,
-                body: data.body,
-                tagList
-            },
-            { onSuccess: () => reset() }
+        const payload = {
+            title: data.title,
+            description: data.description,
+            body: data.body,
+            tagList
+        };
+
+        if (isEditing) {
+            updateMutation.mutate(payload, { onSuccess: () => reset() });
+        } else {
+            createMutation.mutate(payload, { onSuccess: () => reset() });
+        }
+    }
+
+    if (isEditing && (isArticleLoading || (!user && isProfileLoading))) {
+        return <p role="status" className="text-center text-texto-sec">Carregando artigo...</p>;
+    }
+
+    if (isEditing && articleError) {
+        return (
+            <div className="text-center text-texto">
+                <p>Não foi possível carregar o artigo para edição.</p>
+                <Link to="/" className="mt-3 inline-block text-destaque underline">Voltar ao início</Link>
+            </div>
         );
+    }
+
+    if (isEditing && article && (!user || article.author.username !== user.username)) {
+        return <Navigate to={`/article/${article.slug}`} replace />;
     }
 
     return (
         <div className="flex justify-center">
             <form className="text-texto max-w-115 w-full" onSubmit={handleSubmit(submit)}>
                 <div>
-                    <h1 className="font-display text-[2.2rem]">Novo artigo</h1>
+                    <h1 className="font-display text-[2.2rem]">{isEditing ? "Editar artigo" : "Novo artigo"}</h1>
                 </div>
                 <div className="mt-5">
                     <div className="flex flex-col mb-5">
@@ -69,9 +111,11 @@ export default function NewArticle() {
                         <InputText type="text" {...register("tags")} />
                     </div>
                     <Button
-                        text={mutation.isPending ? "Publicando..." : "Publicar artigo"}
+                        text={isSubmitting
+                            ? (isEditing ? "Salvando..." : "Publicando...")
+                            : (isEditing ? "Salvar alterações" : "Publicar artigo")}
                         className="bg-destaque text-destaque-suave rounded-4xl p-2 w-full font-semibold disabled:cursor-not-allowed disabled:opacity-60"
-                        disabled={mutation.isPending}
+                        disabled={isSubmitting}
                     />
                 </div>
             </form>

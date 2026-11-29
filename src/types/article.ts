@@ -18,6 +18,8 @@ export interface NewArticlePayload {
   tagList: string[]
 }
 
+export type UpdateArticlePayload = Partial<NewArticlePayload>
+
 export interface Author {
   username: string
   bio: string

@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom"
-import { useArticleDetail, useCreateComment } from "../../hooks/useArticles";
+import { useArticleDetail, useCreateComment, useDeleteArticle } from "../../hooks/useArticles";
 import { FaRegUserCircle } from "react-icons/fa";
 import { useAuthStore } from "../../store/authStore";
 import { formatDate } from "../../utils/formatDate";
@@ -12,16 +12,19 @@ import ListComments from "./components/ListComments";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import type { Comment } from "../../types/article";
+import { Dialog, DialogActions, DialogContent, DialogTitle } from "@mui/material";
 
 export default function ArticleDetails() {
 
     const [commentsCount, setCommentsCount] = useState(0);
+    const [isDeleteDialogOpen, setDeleteDialogOpen] = useState(false);
     const token = useAuthStore((state) => state.token);
     const user = useAuthStore((state) => state.user);
     const { slug = "" } = useParams();
 
     const { data, isLoading, isFetching, error, refetch } = useArticleDetail(slug);
     const { mutation } = useCreateComment(slug);
+    const { mutation: deleteMutation } = useDeleteArticle(slug);
 
     const { handleSubmit, register, reset } = useForm<Comment>();
 
@@ -66,6 +69,23 @@ export default function ArticleDetails() {
                                         </div>
                                     </div>
                                 </div>
+                                {token && user?.username === data.author.username && (
+                                    <div className="mt-4 flex gap-3">
+                                        <Link
+                                            to={`/article/${data.slug}/edit`}
+                                            className="rounded-4xl border border-destaque px-4 py-2 font-semibold text-destaque"
+                                        >
+                                            Editar artigo
+                                        </Link>
+                                        <Button
+                                            type="button"
+                                            fn={() => setDeleteDialogOpen(true)}
+                                            text={deleteMutation.isPending ? "Excluindo..." : "Excluir artigo"}
+                                            className="rounded-4xl border border-perigo px-4 py-2 font-semibold text-perigo disabled:cursor-not-allowed disabled:opacity-60"
+                                            disabled={deleteMutation.isPending}
+                                        />
+                                    </div>
+                                )}
                                 <div className="mt-8 whitespace-pre-wrap leading-relaxed">
                                     <Markdown>{data.body}</Markdown>
                                 </div>
@@ -111,6 +131,49 @@ export default function ArticleDetails() {
                     ) : null}
                 </div>
             </div>
+            <Dialog
+                open={isDeleteDialogOpen}
+                onClose={() => {
+                    if (!deleteMutation.isPending) setDeleteDialogOpen(false);
+                }}
+                aria-labelledby="delete-article-title"
+                aria-describedby="delete-article-description"
+                slotProps={{
+                    paper: {
+                        sx: {
+                            backgroundColor: "var(--superficie)",
+                            color: "var(--texto)",
+                            border: "1px solid var(--linha)",
+                            borderRadius: "18px"
+                        }
+                    }
+                }}
+            >
+                <DialogTitle id="delete-article-title" className="font-display">
+                    Excluir artigo?
+                </DialogTitle>
+                <DialogContent>
+                    <p id="delete-article-description" className="text-texto-sec">
+                        Esta ação não pode ser desfeita. O artigo será removido permanentemente.
+                    </p>
+                </DialogContent>
+                <DialogActions sx={{ px: 3, pb: 3, gap: 1 }}>
+                    <Button
+                        type="button"
+                        fn={() => setDeleteDialogOpen(false)}
+                        text="Cancelar"
+                        className="rounded-4xl border border-texto-sec/30 px-4 py-2 font-semibold text-texto disabled:cursor-not-allowed disabled:opacity-60"
+                        disabled={deleteMutation.isPending}
+                    />
+                    <Button
+                        type="button"
+                        fn={() => deleteMutation.mutate()}
+                        text={deleteMutation.isPending ? "Excluindo..." : "Excluir artigo"}
+                        className="rounded-4xl bg-perigo px-4 py-2 font-semibold text-fundo disabled:cursor-not-allowed disabled:opacity-60"
+                        disabled={deleteMutation.isPending}
+                    />
+                </DialogActions>
+            </Dialog>
         </div>
     )
 }

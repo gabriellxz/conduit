@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
 import { articlesService, type ArticlesResponse, type CommentsResponse, type TagsResponse } from '../services/articles.service'
-import type { Article, Comment, NewArticlePayload } from '../types/article'
+import type { Article, Comment, NewArticlePayload, UpdateArticlePayload } from '../types/article'
 import { toast } from 'react-toastify'
 
 export function useGetArticles(params?: { tag?: string, author?: string, favorited?: string, limit: number, offset: number }) {
@@ -47,6 +47,49 @@ export function useCreateArticle() {
     },
     onError: () => {
       toast.error("Não foi possível publicar o artigo. Tente novamente.")
+    }
+  })
+
+  return { mutation }
+}
+
+export function useUpdateArticle(slug: string) {
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
+
+  const mutation = useMutation({
+    mutationFn: (article: UpdateArticlePayload) => articlesService.updateArticle(slug, article),
+    onSuccess: (article) => {
+      queryClient.removeQueries({ queryKey: ["articleDetail", slug] })
+      queryClient.setQueryData(["articleDetail", article.slug], article)
+      queryClient.invalidateQueries({ queryKey: ['articles'] })
+      queryClient.invalidateQueries({ queryKey: ['articlesFeed'] })
+      toast.success("Artigo atualizado com sucesso!")
+      navigate(`/article/${article.slug}`)
+    },
+    onError: () => {
+      toast.error("Não foi possível atualizar o artigo. Tente novamente.")
+    }
+  })
+
+  return { mutation }
+}
+
+export function useDeleteArticle(slug: string) {
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
+
+  const mutation = useMutation({
+    mutationFn: () => articlesService.deleteArticle(slug),
+    onSuccess: () => {
+      queryClient.removeQueries({ queryKey: ["articleDetail", slug] })
+      queryClient.invalidateQueries({ queryKey: ['articles'] })
+      queryClient.invalidateQueries({ queryKey: ['articlesFeed'] })
+      toast.success("Artigo excluído com sucesso!")
+      navigate("/")
+    },
+    onError: () => {
+      toast.error("Não foi possível excluir o artigo. Tente novamente.")
     }
   })
 

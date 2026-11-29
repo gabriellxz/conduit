@@ -45,6 +45,10 @@ const router = createBrowserRouter([
           {
             path: "newArticle",
             element: <NewArticle />
+          },
+          {
+            path: "article/:slug/edit",
+            element: <NewArticle />
           }
         ]
       },

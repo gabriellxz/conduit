@@ -1,5 +1,5 @@
 import { http } from '../lib/http'
-import type { Article, Comment, NewArticlePayload } from '../types/article'
+import type { Article, Comment, NewArticlePayload, UpdateArticlePayload } from '../types/article'
 
 export interface ArticlesResponse {
     articles: Article[];
@@ -45,6 +45,15 @@ export const articlesService = {
     createArticle: async (article: NewArticlePayload): Promise<Article> => {
         const { data } = await http.post<ArticleResponse>("/articles", { article })
         return data.article
+    },
+
+    updateArticle: async (slug: string, article: UpdateArticlePayload): Promise<Article> => {
+        const { data } = await http.put<ArticleResponse>(`/articles/${slug}`, { article })
+        return data.article
+    },
+
+    deleteArticle: async (slug: string): Promise<void> => {
+        await http.delete(`/articles/${slug}`)
     },
 
     getComments: async (slug: string): Promise<CommentsResponse> => {
