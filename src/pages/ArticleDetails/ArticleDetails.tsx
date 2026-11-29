@@ -7,12 +7,12 @@ import BadgeTag from "../../components/BadgeTag";
 import Markdown from "react-markdown";
 import CardMessage from "../../components/CardMessage";
 import Button from "../../components/Button";
+import ConfirmationDialog from "../../components/ConfirmationDialog";
 import LoadingArticle from "./components/LoadingArticle";
 import ListComments from "./components/ListComments";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import type { Comment } from "../../types/article";
-import { Dialog, DialogActions, DialogContent, DialogTitle } from "@mui/material";
 
 export default function ArticleDetails() {
 
@@ -131,49 +131,16 @@ export default function ArticleDetails() {
                     ) : null}
                 </div>
             </div>
-            <Dialog
+            <ConfirmationDialog
                 open={isDeleteDialogOpen}
-                onClose={() => {
-                    if (!deleteMutation.isPending) setDeleteDialogOpen(false);
-                }}
-                aria-labelledby="delete-article-title"
-                aria-describedby="delete-article-description"
-                slotProps={{
-                    paper: {
-                        sx: {
-                            backgroundColor: "var(--superficie)",
-                            color: "var(--texto)",
-                            border: "1px solid var(--linha)",
-                            borderRadius: "18px"
-                        }
-                    }
-                }}
-            >
-                <DialogTitle id="delete-article-title" className="font-display">
-                    Excluir artigo?
-                </DialogTitle>
-                <DialogContent>
-                    <p id="delete-article-description" className="text-texto-sec">
-                        Esta ação não pode ser desfeita. O artigo será removido permanentemente.
-                    </p>
-                </DialogContent>
-                <DialogActions sx={{ px: 3, pb: 3, gap: 1 }}>
-                    <Button
-                        type="button"
-                        fn={() => setDeleteDialogOpen(false)}
-                        text="Cancelar"
-                        className="rounded-4xl border border-texto-sec/30 px-4 py-2 font-semibold text-texto disabled:cursor-not-allowed disabled:opacity-60"
-                        disabled={deleteMutation.isPending}
-                    />
-                    <Button
-                        type="button"
-                        fn={() => deleteMutation.mutate()}
-                        text={deleteMutation.isPending ? "Excluindo..." : "Excluir artigo"}
-                        className="rounded-4xl bg-perigo px-4 py-2 font-semibold text-fundo disabled:cursor-not-allowed disabled:opacity-60"
-                        disabled={deleteMutation.isPending}
-                    />
-                </DialogActions>
-            </Dialog>
+                title="Excluir artigo?"
+                description="Esta ação não pode ser desfeita. O artigo será removido permanentemente."
+                confirmText="Excluir artigo"
+                pendingText="Excluindo..."
+                isPending={deleteMutation.isPending}
+                onCancel={() => setDeleteDialogOpen(false)}
+                onConfirm={() => deleteMutation.mutate()}
+            />
         </div>
     )
 }

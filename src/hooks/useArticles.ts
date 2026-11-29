@@ -120,3 +120,20 @@ export function useCreateComment(slug: string) {
 
   return { mutation }
 }
+
+export function useDeleteComment(slug: string) {
+  const queryClient = useQueryClient()
+
+  const mutation = useMutation({
+    mutationFn: (id: number) => articlesService.deleteComment(slug, id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["comment", slug] })
+      toast.success("Comentário excluído com sucesso!")
+    },
+    onError: () => {
+      toast.error("Não foi possível excluir o comentário. Tente novamente.")
+    }
+  })
+
+  return { mutation }
+}

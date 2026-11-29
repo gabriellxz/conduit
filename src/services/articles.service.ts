@@ -64,5 +64,9 @@ export const articlesService = {
     createComment: async (slug: string, data: Comment): Promise<Comment> => {
         const { data: response } = await http.post<CommentResponse>(`/articles/${slug}/comments`, {comment: data})
         return response.comment
+    },
+
+    deleteComment: async (slug: string, id: number): Promise<void> => {
+        await http.delete(`/articles/${slug}/comments/${id}`)
     }
 }
