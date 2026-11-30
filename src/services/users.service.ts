@@ -25,5 +25,15 @@ export const usersServices = {
     getProfileByUsername: async (username: string): Promise<PublicProfile> => {
         const { data } = await http.get<PublicProfileResponse>(`/profiles/${encodeURIComponent(username)}`)
         return data.profile;
+    },
+
+    followProfile: async (username: string): Promise<PublicProfile> => {
+        const { data } = await http.post<PublicProfileResponse>(`/profiles/${encodeURIComponent(username)}/follow`)
+        return data.profile;
+    },
+
+    unfollowProfile: async (username: string): Promise<PublicProfile> => {
+        const { data } = await http.delete<PublicProfileResponse>(`/profiles/${encodeURIComponent(username)}/follow`)
+        return data.profile;
     }
 }

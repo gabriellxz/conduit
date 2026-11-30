@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { usersServices } from "../services/users.service";
 import { toast } from "react-toastify";
 import { useAuthStore } from "../store/authStore";
@@ -103,4 +103,55 @@ export function useGetPublicProfile(username: string) {
         queryFn: () => usersServices.getProfileByUsername(username),
         enabled: Boolean(username)
     })
+}
+
+interface FollowProfileVariables {
+    username: string;
+    following: boolean;
+}
+
+interface FollowProfileContext {
+    previousProfile?: PublicProfile;
+}
+
+export function useToggleFollowProfile() {
+    const queryClient = useQueryClient();
+
+    const mutation = useMutation<PublicProfile, Error, FollowProfileVariables, FollowProfileContext>({
+        mutationFn: ({ username, following }) =>
+            following
+                ? usersServices.followProfile(username)
+                : usersServices.unfollowProfile(username),
+        onMutate: async ({ username, following }) => {
+            const queryKey = ["profile", username];
+            await queryClient.cancelQueries({ queryKey });
+            const previousProfile = queryClient.getQueryData<PublicProfile>(queryKey);
+
+            if (previousProfile) {
+                queryClient.setQueryData<PublicProfile>(queryKey, {
+                    ...previousProfile,
+                    following
+                });
+            }
+
+            return { previousProfile };
+        },
+        onError: (_error, { username }, context) => {
+            if (context?.previousProfile) {
+                queryClient.setQueryData(["profile", username], context.previousProfile);
+            }
+            toast.error("Não foi possível atualizar o seguimento. Tente novamente.");
+        },
+        onSuccess: (profile) => {
+            queryClient.setQueryData(["profile", profile.username], profile);
+            toast.success(profile.following
+                ? `Você está seguindo ${profile.username}.`
+                : `Você deixou de seguir ${profile.username}.`);
+        },
+        onSettled: (_profile, _error, { username }) => {
+            void queryClient.invalidateQueries({ queryKey: ["profile", username] });
+        }
+    });
+
+    return { mutation };
 }

@@ -3,15 +3,17 @@ import Button from "../../components/Button";
 import { useAuthStore } from "../../store/authStore"
 import ArticlesList from "./components/ArticlesList";
 import FavoritedList from "./components/FavoritedList";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { FaRegUserCircle } from "react-icons/fa";
-import { useGetProfile, useGetPublicProfile } from "../../hooks/useUsers";
+import { useGetProfile, useGetPublicProfile, useToggleFollowProfile } from "../../hooks/useUsers";
 import CardMessage from "../../components/CardMessage";
 
 export default function Profile() {
 
     const navigate = useNavigate();
+    const location = useLocation();
     const storedUser = useAuthStore((state) => state.user);
+    const token = useAuthStore((state) => state.token);
     const { username } = useParams();
     const currentProfileQuery = useGetProfile();
     const publicProfileQuery = useGetPublicProfile(username ?? "");
@@ -26,6 +28,7 @@ export default function Profile() {
             ? currentProfileQuery.error
             : null;
     const isFetching = username ? publicProfileQuery.isFetching : currentProfileQuery.isFetching;
+    const { mutation: followMutation } = useToggleFollowProfile();
     const [tab, setTab] = useState<'article' | 'favorited'>('article');
 
     function retryProfile() {
@@ -58,7 +61,22 @@ export default function Profile() {
         );
     }
 
-    const isOwnProfile = currentUser?.username === profile.username;
+    const profileUsername = profile.username;
+    const isOwnProfile = currentUser?.username === profileUsername;
+    const isFollowing = "following" in profile && profile.following;
+    const isFollowPending = followMutation.isPending && followMutation.variables?.username === profileUsername;
+
+    function toggleFollow() {
+        if (!token) {
+            navigate("/login", { state: { from: location } });
+            return;
+        }
+
+        followMutation.mutate({
+            username: profileUsername,
+            following: !isFollowing
+        });
+    }
 
     return (
         <div className='xl:flex xl:justify-center'>
@@ -81,6 +99,17 @@ export default function Profile() {
                                 fn={() => navigate("/configs")}
                                 text="Editar perfil"
                                 className="text-destaque rounded-4xl p-1 border border-destaque"
+                            />
+                        )}
+                        {!isOwnProfile && (
+                            <Button
+                                type="button"
+                                fn={toggleFollow}
+                                text={isFollowPending
+                                    ? (followMutation.variables?.following ? "Seguindo..." : "Deixando de seguir...")
+                                    : isFollowing ? "Deixar de seguir" : "Seguir"}
+                                className={`self-start rounded-4xl border px-3 py-1 font-semibold disabled:cursor-not-allowed disabled:opacity-60 ${isFollowing ? "border-texto-sec text-texto-sec" : "border-destaque text-destaque"}`}
+                                disabled={followMutation.isPending}
                             />
                         )}
                     </div>
