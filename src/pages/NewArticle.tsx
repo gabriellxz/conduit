@@ -82,8 +82,8 @@ export default function NewArticle() {
     }
 
     return (
-        <div className="flex justify-center">
-            <form className="text-texto w-full max-w-md" onSubmit={handleSubmit(submit)}>
+        <main className="mx-auto w-full max-w-3xl px-5 py-8">
+            <form className="text-texto w-full" onSubmit={handleSubmit(submit)}>
                 <div>
                     <h1 className="font-display text-[2.2rem]">{isEditing ? "Editar artigo" : "Novo artigo"}</h1>
                 </div>
@@ -101,7 +101,7 @@ export default function NewArticle() {
                     <div className="flex flex-col mb-5">
                         <label className="mb-1">Escreva seu artigo (em Markdown)</label>
                         <textarea
-                            className="bg-superficie border-[0.5px] border-borda-campo p-3 rounded-2xl"
+                            className="bg-superficie min-h-96 resize-y border-[0.5px] border-borda-campo p-3 rounded-2xl"
                             {...register("body")}
                         />
                         {errors.body && <span role="alert" className="mt-1 text-sm text-perigo">{errors.body.message}</span>}
@@ -119,6 +119,6 @@ export default function NewArticle() {
                     />
                 </div>
             </form>
-        </div>
+        </main>
     )
 }
