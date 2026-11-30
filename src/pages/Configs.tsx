@@ -3,7 +3,7 @@ import InputText from "../components/InputText";
 import Button from "../components/Button";
 import { useAuthStore } from "../store/authStore";
 import { useNavigate } from "react-router-dom";
-import type { AuthUser } from "../types/user";
+import type { UpdateUserPayload } from "../types/user";
 import { useEditUser } from "../hooks/useUsers";
 
 export default function Configs() {
@@ -13,13 +13,13 @@ export default function Configs() {
     const navigate = useNavigate();
     const { mutation } = useEditUser();
 
-    const { register, handleSubmit, reset } = useForm<AuthUser>({
+    const { register, handleSubmit, reset, formState: { errors } } = useForm<UpdateUserPayload>({
         defaultValues: {
-            bio: user?.bio,
-            email: user?.email,
-            image: user?.image,
-            username: user?.username,
-            password: user?.password
+            bio: user?.bio ?? "",
+            email: user?.email ?? "",
+            image: user?.image ?? "",
+            username: user?.username ?? "",
+            password: ""
         }
     });
 
@@ -28,8 +28,11 @@ export default function Configs() {
         navigate("/");
     }
 
-    function saveUser(data: AuthUser) {
-        mutation.mutate(data, {
+    function saveUser(data: UpdateUserPayload) {
+        const { password, ...profile } = data;
+        const payload = password ? { ...profile, password } : profile;
+
+        mutation.mutate(payload, {
             onSuccess: () => reset()
         })
     }
@@ -76,11 +79,19 @@ export default function Configs() {
                         />
                     </div>
                     <div className="flex flex-col mb-5">
-                        <label className="mb-1">Nova senha</label>
+                        <label className="mb-1">Nova senha (opcional)</label>
                         <InputText
                             type="password"
-                            {...register('password')}
+                            {...register('password', {
+                                validate: value =>
+                                    !value || (value.length >= 8 && value.length <= 128) ||
+                                    "A senha deve ter entre 8 e 128 caracteres."
+                            })}
                         />
+                        <p className="mt-1 text-sm text-texto-sec">Deixe em branco para manter a senha atual.</p>
+                        {errors.password && (
+                            <p role="alert" className="mt-1 text-sm text-perigo">{errors.password.message}</p>
+                        )}
                     </div>
                     <Button
                         text={mutation.isPending ? "Salvando..." : "Salvar alterações"}

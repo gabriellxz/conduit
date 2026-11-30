@@ -17,6 +17,14 @@ export interface AuthUser extends User {
   image: string | null
 }
 
+export interface UpdateUserPayload {
+  username: string
+  email: string
+  bio: string | null
+  image: string | null
+  password?: string
+}
+
 export interface AuthUserResponse {
   user: AuthUser
 }
