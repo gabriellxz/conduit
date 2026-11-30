@@ -23,7 +23,7 @@ export default function NewArticle() {
         register,
         handleSubmit,
         reset,
-        formState: { errors }
+        formState: { errors, dirtyFields }
     } = useForm<NewArticleFormData>({
         resolver: zodResolver(newArticleSchema),
         defaultValues: {
@@ -41,8 +41,8 @@ export default function NewArticle() {
             description: article.description,
             body: article.body,
             tags: article.tagList.join(", ")
-        });
-    }, [article, reset]);
+        }, { keepDirtyValues: true });
+    }, [article, dirtyFields, reset]);
 
     function submit(data: NewArticleFormData) {
         const tagList = data.tags
