@@ -141,9 +141,6 @@ export function useToggleFollowProfile() {
         },
         onSuccess: (profile) => {
             queryClient.setQueryData(["profile", profile.username], profile);
-            toast.success(profile.following
-                ? `Você está seguindo ${profile.username}.`
-                : `Você deixou de seguir ${profile.username}.`);
         },
         onSettled: (_profile, _error, { username }) => {
             void queryClient.invalidateQueries({ queryKey: ["profile", username] });
