@@ -56,9 +56,6 @@ export function useLogin() {
             setToken(data.data.user.token);
             setUser(data.data.user);
             navigate(getRedirectPath(location.state), { replace: true });
-        },
-        onError: () => {
-            toast.error("Erro ao fazer login.")
         }
     })
 

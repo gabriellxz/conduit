@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Button from "../components/Button";
 import InputText from "../components/InputText";
@@ -5,9 +6,34 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLogin } from "../hooks/useUsers";
 import { loginSchema, type LoginFormData } from "../schemas/auth";
+import { toast } from "react-toastify";
+
+function isInvalidCredentialsError(error: unknown): boolean {
+    if (typeof error !== "object" || error === null || !("response" in error)) return false;
+
+    const response = error.response;
+    if (
+        typeof response !== "object"
+        || response === null
+        || !("status" in response)
+        || response.status !== 401
+        || !("data" in response)
+    ) {
+        return false;
+    }
+
+    const data = response.data;
+    if (typeof data !== "object" || data === null || !("errors" in data)) return false;
+
+    const apiErrors = data.errors;
+    if (typeof apiErrors !== "object" || apiErrors === null || !("credentials" in apiErrors)) return false;
+
+    return Array.isArray(apiErrors.credentials) && apiErrors.credentials.includes("invalid");
+}
 
 export default function Login() {
     const location = useLocation();
+    const [invalidCredentials, setInvalidCredentials] = useState(false);
 
     const {
         register,
@@ -21,14 +47,29 @@ export default function Login() {
     const { mutation } = useLogin();
 
     function onSubmit(data: LoginFormData) {
+        setInvalidCredentials(false);
         mutation.mutate(data, {
-            onSuccess: () => reset()
+            onSuccess: () => reset(),
+            onError: (error) => {
+                if (isInvalidCredentialsError(error)) {
+                    setInvalidCredentials(true);
+                    return;
+                }
+
+                toast.error("Erro ao fazer login.");
+            }
         })
     }
 
     return (
         <div className="flex justify-center">
-            <form className="text-texto w-full max-w-md" onSubmit={handleSubmit(onSubmit)}>
+            <form
+                className="text-texto w-full max-w-md"
+                onChange={() => {
+                    setInvalidCredentials(false);
+                }}
+                onSubmit={handleSubmit(onSubmit)}
+            >
                 <div>
                     <h1 className="font-display text-[2.2rem]">Entrar</h1>
                     <p className="text-texto-sec">
@@ -36,6 +77,11 @@ export default function Login() {
                     </p>
                 </div>
                 <div className="mt-5">
+                    {invalidCredentials && (
+                        <p role="alert" className="mb-4 text-perigo">
+                            E-mail ou senha incorretos
+                        </p>
+                    )}
                     <div className="flex flex-col mb-5">
                         <label className="mb-1">E-mail</label>
                         <InputText
