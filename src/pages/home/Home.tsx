@@ -78,13 +78,13 @@ export default function Home() {
                         {
                             tab === 'global' &&
                             <div className="mt-4">
-                                <FeedGlobal />
+                                <FeedGlobal key="global" />
                             </div>
                         }
                         {
                             tab === 'tag' && selectedTag &&
                             <div className="mt-4">
-                                <FeedGlobal tag={selectedTag} />
+                                <FeedGlobal key={selectedTag} tag={selectedTag} />
                             </div>
                         }
 

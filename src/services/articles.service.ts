@@ -3,6 +3,7 @@ import type { Article, Comment, NewArticlePayload, UpdateArticlePayload } from '
 
 export interface ArticlesResponse {
     articles: Article[];
+    articlesCount: number;
 }
 
 export interface TagsResponse {

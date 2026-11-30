@@ -135,14 +135,14 @@ export default function Profile() {
                 {
                     tab === "article" &&
                     <div className="mt-4">
-                        <ArticlesList username={profile.username} />
+                        <ArticlesList key={profile.username} username={profile.username} />
                     </div>
                 }
 
                 {
                     tab === "favorited" &&
                     <div className="mt-4">
-                        <FavoritedList username={profile.username} />
+                        <FavoritedList key={profile.username} username={profile.username} />
                     </div>
                 }
             </div>

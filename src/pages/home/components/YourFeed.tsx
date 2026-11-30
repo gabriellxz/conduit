@@ -1,13 +1,25 @@
+import { useEffect, useState } from "react";
 import { Skeleton } from "@mui/material";
 import ArticleCard from "../../../components/ArticleCard";
 import type { Article } from "../../../types/article";
 import { useArticlesFeed } from "../../../hooks/useArticles";
 import CardMessage from "../../../components/CardMessage";
 import Button from "../../../components/Button";
+import ArticlePagination from "../../../components/ArticlePagination";
 
 export default function YourFeed() {
+    const articlesPerPage = 5;
+    const [page, setPage] = useState(1);
 
-    const { isLoading, isFetching, data, error, refetch } = useArticlesFeed({limit: 10, offset: 0});
+    const { isLoading, isFetching, data, error, refetch } = useArticlesFeed({
+        limit: articlesPerPage,
+        offset: (page - 1) * articlesPerPage
+    });
+    const totalPages = Math.ceil((data?.articlesCount ?? 0) / articlesPerPage);
+
+    useEffect(() => {
+        if (totalPages > 0 && page > totalPages) setPage(totalPages);
+    }, [page, totalPages]);
 
     return (
         <>
@@ -31,8 +43,8 @@ export default function YourFeed() {
                     />
                 </>
             ) : (
-                data?.articles.map((art: Article, index: number) => (
-                    <ArticleCard data={art} key={index} />
+                data?.articles.map((art: Article) => (
+                    <ArticleCard data={art} key={art.slug} />
                 ))
             )}
 
@@ -50,6 +62,8 @@ export default function YourFeed() {
                     />
                 </CardMessage>
             }
+
+            <ArticlePagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
 
             {
                 !error && data?.articles?.length === 0 &&

@@ -14,7 +14,7 @@ export function useGetArticles(params?: { tag?: string, author?: string, favorit
 
 export function useArticlesFeed(params?: { limit: number, offset: number }) {
   return useQuery<ArticlesResponse>({
-    queryKey: ['articlesFeed'],
+    queryKey: ['articlesFeed', params],
     queryFn: () => articlesService.listArticlesFeed(params)
   })
 }

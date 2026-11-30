@@ -1,16 +1,29 @@
+import { useEffect, useState } from "react";
 import ArticleCard from "../../../components/ArticleCard";
 import Button from "../../../components/Button";
 import CardMessage from "../../../components/CardMessage";
 import { useGetArticles } from "../../../hooks/useArticles";
 import type { Article } from "../../../types/article";
 import { Skeleton } from "@mui/material";
+import ArticlePagination from "../../../components/ArticlePagination";
 
 interface FavoritedListProps {
     username: string
 }
 
 export default function FavoritedList({ username }: FavoritedListProps) {
-    const { data, isLoading, isFetching, error, refetch } = useGetArticles({ favorited: username, limit: 10, offset: 0 });
+    const articlesPerPage = 5;
+    const [page, setPage] = useState(1);
+    const { data, isLoading, isFetching, error, refetch } = useGetArticles({
+        favorited: username,
+        limit: articlesPerPage,
+        offset: (page - 1) * articlesPerPage
+    });
+    const totalPages = Math.ceil((data?.articlesCount ?? 0) / articlesPerPage);
+
+    useEffect(() => {
+        if (totalPages > 0 && page > totalPages) setPage(totalPages);
+    }, [page, totalPages]);
 
     return (
         <>
@@ -34,8 +47,8 @@ export default function FavoritedList({ username }: FavoritedListProps) {
                     />
                 </>
             ) : (
-                data?.articles.map((art: Article, index: number) => (
-                    <ArticleCard data={art} key={index} />
+                data?.articles.map((art: Article) => (
+                    <ArticleCard data={art} key={art.slug} />
                 ))
             )}
 
@@ -53,6 +66,8 @@ export default function FavoritedList({ username }: FavoritedListProps) {
                     />
                 </CardMessage>
             }
+
+            <ArticlePagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
 
             {
                 data?.articles?.length === 0 &&

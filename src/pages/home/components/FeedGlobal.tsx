@@ -1,19 +1,28 @@
+import { useEffect, useState } from "react";
 import type { Article } from "../../../types/article";
 import { Skeleton } from "@mui/material";
 import ArticleCard from "../../../components/ArticleCard";
 import { useGetArticles } from "../../../hooks/useArticles";
 import CardMessage from "../../../components/CardMessage";
 import Button from "../../../components/Button";
+import ArticlePagination from "../../../components/ArticlePagination";
 
 interface FeedGlobalProps {
     tag?: string
 }
 
 export default function FeedGlobal({ tag }: FeedGlobalProps) {
+    const articlesPerPage = 5;
+    const [page, setPage] = useState(1);
     const params = tag
-        ? { tag, limit: 10, offset: 0 }
-        : { limit: 10, offset: 0 };
+        ? { tag, limit: articlesPerPage, offset: (page - 1) * articlesPerPage }
+        : { limit: articlesPerPage, offset: (page - 1) * articlesPerPage };
     const { data, isLoading, isFetching, error, refetch } = useGetArticles(params);
+    const totalPages = Math.ceil((data?.articlesCount ?? 0) / articlesPerPage);
+
+    useEffect(() => {
+        if (totalPages > 0 && page > totalPages) setPage(totalPages);
+    }, [page, totalPages]);
 
     return (
         <>
@@ -37,8 +46,8 @@ export default function FeedGlobal({ tag }: FeedGlobalProps) {
                     />
                 </>
             ) : (
-                data?.articles.map((art: Article, index: number) => (
-                    <ArticleCard data={art} key={index} />
+                data?.articles.map((art: Article) => (
+                    <ArticleCard data={art} key={art.slug} />
                 ))
             )}
 
@@ -56,6 +65,8 @@ export default function FeedGlobal({ tag }: FeedGlobalProps) {
                     />
                 </CardMessage>
             }
+
+            <ArticlePagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
         </>
     )
 }
