@@ -38,13 +38,13 @@ export default function ArticleDetails() {
     return (
         <div className='xl:flex xl:justify-center'>
             <div>
-                <div className="text-texto max-w-3xl px-5 py-8 border-b-[0.5px] border-texto-sec/20">
+                <div className="text-texto mx-auto w-full max-w-3xl px-5 py-8 border-b-[0.5px] border-texto-sec/20">
                     {isLoading ? (
                         <LoadingArticle />
                     ) : error ? (
                         <CardMessage
                             text="Não foi possível carregar o artigo. Verifique sua conexão."
-                            className="flex justify-center border-2 border-dashed border-line border-perigo p-4 rounded-[18px]"
+                            className="flex justify-center border-2 border-dashed border-line border-perigo p-4 rounded-card"
                         >
                             <Button
                                 fn={refetch}

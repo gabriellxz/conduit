@@ -26,7 +26,7 @@ export default function Home() {
     return (
         <div className='xl:flex xl:justify-center'>
             <div>
-                <div className="bg-linear-to-br from-destaque-suave to-transparent to-30% text-texto rounded-4xl p-5">
+                <div className="bg-linear-to-br from-destaque-suave to-transparent to-30% text-texto rounded-card p-5">
                     <h1 className="font-display text-3xl">
                         Ideias que merecem tempo de leitura.
                     </h1>
@@ -96,7 +96,7 @@ export default function Home() {
                         }
                     </div>
 
-                    <div className='md:max-w-65 w-full'>
+                    <div className='w-full md:max-w-64'>
                         <h1 className="font-display text-xl">Tags populares</h1>
 
                         <div className='text-texto-sec flex gap-2 flex-wrap mt-3'>

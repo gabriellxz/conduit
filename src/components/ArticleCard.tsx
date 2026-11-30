@@ -11,26 +11,28 @@ interface ArticleProps {
 
 export default function ArticleCard({ data }: ArticleProps) {
     return (
-        <div className="bg-superficie p-4 rounded-[18px] mb-4 border-[0.5px] border-texto-sec/20">
-            <div className="flex justify-between items-center">
-                <div className="flex gap-3 items-center">
+        <article className="mb-4 w-full min-w-0 rounded-card border-[0.5px] border-texto-sec/20 bg-superficie p-4">
+            <div className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
                     {data?.author.image ? (
-                        <img src={data.author.image} alt={data.author.username} className="w-8 h-8 rounded-full" />
+                        <img src={data.author.image} alt={data.author.username} className="h-8 w-8 shrink-0 rounded-full" />
                     ) : (
-                        <FaRegUserCircle className="w-8 h-8" />
+                        <FaRegUserCircle className="h-8 w-8 shrink-0" />
                     )}
-                    <div>
+                    <div className="min-w-0">
                         <Link to={`/profile/${encodeURIComponent(data.author.username)}`} className="hover:text-destaque">
                             {data.author.username}
                         </Link>
                         <p className="text-sm text-texto-sec">{formatDate(data.createdAt)}</p>
                     </div>
                 </div>
-                <FavoriteButton article={data} />
+                <div className="shrink-0">
+                    <FavoriteButton article={data} />
+                </div>
             </div>
 
-            <div className="mt-3">
-                <Link to={`/article/${data.slug}`} className="font-display text-2xl">
+            <div className="mt-4 min-w-0">
+                <Link to={`/article/${data.slug}`} className="block break-words font-display text-2xl">
                     {data.title}
                 </Link>
                 <p className="mt-2 text-sm text-texto-sec">
@@ -38,13 +40,13 @@ export default function ArticleCard({ data }: ArticleProps) {
                 </p>
             </div>
 
-            <div className="flex gap-2 flex-wrap text-texto-sec text-sm mt-3">
+            <div className="mt-4 flex flex-wrap gap-2 text-sm text-texto-sec">
                 {
                     data.tagList.map((tag: string, index: number) => (
                         <BadgeTag tags={tag} key={index} />
                     ))
                 }
             </div>
-        </div>
+        </article>
     )
 }

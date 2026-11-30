@@ -39,7 +39,7 @@ export default function ConfirmationDialog({
                         backgroundColor: "var(--superficie)",
                         color: "var(--texto)",
                         border: "1px solid var(--linha)",
-                        borderRadius: "18px"
+                        borderRadius: "var(--raio-card)"
                     }
                 }
             }}

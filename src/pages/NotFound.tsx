@@ -4,8 +4,8 @@ export default function NotFound() {
     const navigate = useNavigate();
 
     return (
-        <section className="mx-auto flex min-h-[60vh] max-w-3xl items-center justify-center py-10">
-            <div className="relative w-full overflow-hidden rounded-4xl border border-texto-sec/20 bg-superficie p-8 text-center sm:p-12">
+        <section className="mx-auto flex min-h-[60vh] w-full max-w-3xl items-center justify-center py-10">
+            <div className="relative w-full overflow-hidden rounded-card border border-texto-sec/20 bg-superficie p-8 text-center sm:p-12">
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-destaque opacity-10 blur-3xl"

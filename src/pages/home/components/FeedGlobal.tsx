@@ -23,17 +23,17 @@ export default function FeedGlobal({ tag }: FeedGlobalProps) {
                     <Skeleton
                         variant='rectangular'
                         height={184}
-                        style={{ backgroundColor: "var(--superficie)", width: "100%", borderRadius: "18px", marginBottom: "10px" }}
+                        style={{ backgroundColor: "var(--superficie)", width: "100%", borderRadius: "var(--raio-card)", marginBottom: "1rem" }}
                     />
                     <Skeleton
                         variant='rectangular'
                         height={184}
-                        style={{ backgroundColor: "var(--superficie)", width: "100%", borderRadius: "18px", marginBottom: "10px" }}
+                        style={{ backgroundColor: "var(--superficie)", width: "100%", borderRadius: "var(--raio-card)", marginBottom: "1rem" }}
                     />
                     <Skeleton
                         variant='rectangular'
                         height={184}
-                        style={{ backgroundColor: "var(--superficie)", width: "100%", borderRadius: "18px", marginBottom: "10px" }}
+                        style={{ backgroundColor: "var(--superficie)", width: "100%", borderRadius: "var(--raio-card)", marginBottom: "1rem" }}
                     />
                 </>
             ) : (
@@ -46,7 +46,7 @@ export default function FeedGlobal({ tag }: FeedGlobalProps) {
                 error &&
                 <CardMessage
                     text="Algo deu errado. Verifique sua conexão."
-                    className="flex justify-center border-2 border-dashed border-line border-perigo p-4 rounded-[18px]"
+                    className="flex justify-center border-2 border-dashed border-line border-perigo p-4 rounded-card"
                 >
                     <Button
                         fn={refetch}

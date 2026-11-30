@@ -33,7 +33,7 @@ export default function FavoriteButton({ article }: FavoriteButtonProps) {
             disabled={mutation.isPending}
             aria-label={article.favorited ? `Desfavoritar ${article.title}` : `Favoritar ${article.title}`}
             aria-pressed={article.favorited}
-            className={`inline-flex items-center gap-2 rounded-3xl border border-destaque px-2 py-1 disabled:cursor-not-allowed disabled:opacity-60 ${article.favorited ? "bg-destaque text-destaque-suave" : "text-destaque hover:bg-destaque/10"}`}
+            className={`inline-flex items-center gap-2 rounded-4xl border border-destaque px-2 py-1 disabled:cursor-not-allowed disabled:opacity-60 ${article.favorited ? "bg-destaque text-destaque-suave" : "text-destaque hover:bg-destaque/10"}`}
         >
             {article.favorited ? <FaHeart aria-hidden="true" /> : <FaRegHeart aria-hidden="true" />}
             <span>{article.favoritesCount}</span>

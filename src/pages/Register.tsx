@@ -26,7 +26,7 @@ export default function Register() {
 
     return (
         <div className="flex justify-center">
-            <form className="text-texto max-w-115 w-full" onSubmit={handleSubmit(submit)}>
+            <form className="text-texto w-full max-w-md" onSubmit={handleSubmit(submit)}>
                 <div>
                     <h1 className="font-display text-[2.2rem]">Criar conta</h1>
                     <p className="text-texto-sec">

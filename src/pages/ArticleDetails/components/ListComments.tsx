@@ -49,7 +49,7 @@ export default function ListComments({ user, onCountChange }: ListCommentsProps)
         <>
             {
                 visibleComments.map((c: Comment) => (
-                    <div className="bg-superficie p-4 rounded-[18px] mb-4 border-[0.5px] border-texto-sec/20" key={c.id}>
+                    <div className="mb-4 w-full min-w-0 rounded-card border-[0.5px] border-texto-sec/20 bg-superficie p-4" key={c.id}>
                         <div className="flex items-start justify-between gap-3">
                             <div className="flex items-center gap-2">
                                 {user?.image ? (
@@ -69,7 +69,7 @@ export default function ListComments({ user, onCountChange }: ListCommentsProps)
                                     type="button"
                                     fn={() => setCommentToDelete(c)}
                                     text={deleteMutation.isPending && deleteMutation.variables === c.id ? "Excluindo..." : "Excluir"}
-                                    className="rounded-full border border-perigo px-3 py-1 text-sm font-semibold text-perigo disabled:cursor-not-allowed disabled:opacity-60"
+                                    className="rounded-4xl border border-perigo px-3 py-1 text-sm font-semibold text-perigo disabled:cursor-not-allowed disabled:opacity-60"
                                     disabled={deleteMutation.isPending}
                                 />
                             )}

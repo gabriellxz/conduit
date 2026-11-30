@@ -47,7 +47,7 @@ export default function Profile() {
         return (
             <CardMessage
                 text={username ? "Não foi possível carregar este perfil." : "Não foi possível carregar seu perfil."}
-                className="flex justify-center border-2 border-dashed border-line border-perigo p-4 rounded-[18px]"
+                className="flex justify-center border-2 border-dashed border-line border-perigo p-4 rounded-card"
             >
                 {error && (
                     <Button
@@ -80,7 +80,7 @@ export default function Profile() {
 
     return (
         <div className='xl:flex xl:justify-center'>
-            <div className="w-full xl:max-w-5xl">
+            <div className="w-full min-w-0 xl:max-w-5xl">
                 <div className="sm:flex sm:items-center gap-5">
                     <div>
                         {

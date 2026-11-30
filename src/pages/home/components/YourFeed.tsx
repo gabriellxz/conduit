@@ -17,17 +17,17 @@ export default function YourFeed() {
                     <Skeleton
                         variant='rectangular'
                         height={184}
-                        style={{ backgroundColor: "var(--superficie)", width: "100%", borderRadius: "18px", marginBottom: "10px" }}
+                        style={{ backgroundColor: "var(--superficie)", width: "100%", borderRadius: "var(--raio-card)", marginBottom: "1rem" }}
                     />
                     <Skeleton
                         variant='rectangular'
                         height={184}
-                        style={{ backgroundColor: "var(--superficie)", width: "100%", borderRadius: "18px", marginBottom: "10px" }}
+                        style={{ backgroundColor: "var(--superficie)", width: "100%", borderRadius: "var(--raio-card)", marginBottom: "1rem" }}
                     />
                     <Skeleton
                         variant='rectangular'
                         height={184}
-                        style={{ backgroundColor: "var(--superficie)", width: "100%", borderRadius: "18px", marginBottom: "10px" }}
+                        style={{ backgroundColor: "var(--superficie)", width: "100%", borderRadius: "var(--raio-card)", marginBottom: "1rem" }}
                     />
                 </>
             ) : (
@@ -40,7 +40,7 @@ export default function YourFeed() {
                 error &&
                 <CardMessage
                     text="Algo deu errado. Verifique sua conexão."
-                    className="flex justify-center border-2 border-dashed border-line border-perigo p-4 rounded-[18px] mb-5"
+                    className="flex justify-center border-2 border-dashed border-line border-perigo p-4 rounded-card mb-4"
                 >
                     <Button
                         fn={refetch}
@@ -56,7 +56,7 @@ export default function YourFeed() {
                 <CardMessage
                     text="Seu feed está vazio."
                     textSec="Siga autores nas páginas dos artigos para ver o que eles publicam aqui."
-                    className="flex justify-center border-2 border-dashed border-line border-borda-campo p-4 rounded-[18px] mb-5"
+                    className="flex justify-center border-2 border-dashed border-line border-borda-campo p-4 rounded-card mb-4"
                 />
             }
         </>

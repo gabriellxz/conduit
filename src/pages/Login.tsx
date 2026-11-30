@@ -28,7 +28,7 @@ export default function Login() {
 
     return (
         <div className="flex justify-center">
-            <form className="text-texto max-w-115 w-full" onSubmit={handleSubmit(onSubmit)}>
+            <form className="text-texto w-full max-w-md" onSubmit={handleSubmit(onSubmit)}>
                 <div>
                     <h1 className="font-display text-[2.2rem]">Entrar</h1>
                     <p className="text-texto-sec">

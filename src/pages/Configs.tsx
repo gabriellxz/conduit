@@ -36,7 +36,7 @@ export default function Configs() {
 
     return (
         <div className="flex justify-center">
-            <form className="text-texto max-w-115 w-full" onSubmit={handleSubmit(saveUser)}>
+            <form className="text-texto w-full max-w-md" onSubmit={handleSubmit(saveUser)}>
                 <div className="flex items-center justify-between">
                     <h1 className="font-display text-[2.2rem]">Configurações</h1>
                     <Button
