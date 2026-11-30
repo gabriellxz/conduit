@@ -56,6 +56,16 @@ export const articlesService = {
         await http.delete(`/articles/${slug}`)
     },
 
+    favoriteArticle: async (slug: string): Promise<Article> => {
+        const { data } = await http.post<ArticleResponse>(`/articles/${encodeURIComponent(slug)}/favorite`)
+        return data.article
+    },
+
+    unfavoriteArticle: async (slug: string): Promise<Article> => {
+        const { data } = await http.delete<ArticleResponse>(`/articles/${encodeURIComponent(slug)}/favorite`)
+        return data.article
+    },
+
     getComments: async (slug: string): Promise<CommentsResponse> => {
         const { data } = await http.get<CommentsResponse>(`/articles/${slug}/comments`)
         return data

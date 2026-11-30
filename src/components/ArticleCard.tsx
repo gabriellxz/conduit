@@ -1,9 +1,9 @@
-import { CiHeart } from "react-icons/ci";
 import { FaRegUser } from "react-icons/fa";
 import type { Article } from "../types/article";
 import { formatDate } from "../utils/formatDate";
 import BadgeTag from "../components/BadgeTag";
 import { Link } from "react-router-dom";
+import FavoriteButton from "./FavoriteButton";
 
 interface ArticleProps {
     data: Article;
@@ -22,10 +22,7 @@ export default function ArticleCard({ data }: ArticleProps) {
                         <p className="text-sm text-texto-sec">{formatDate(data.createdAt)}</p>
                     </div>
                 </div>
-                <div className="flex items-center gap-2 border border-destaque rounded-3xl px-2 text-destaque">
-                    <CiHeart />
-                    <span>{data.favoritesCount}</span>
-                </div>
+                <FavoriteButton article={data} />
             </div>
 
             <div className="mt-3">

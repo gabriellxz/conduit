@@ -10,6 +10,7 @@ import Button from "../../components/Button";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
 import LoadingArticle from "./components/LoadingArticle";
 import ListComments from "./components/ListComments";
+import FavoriteButton from "../../components/FavoriteButton";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import type { Comment } from "../../types/article";
@@ -71,23 +72,26 @@ export default function ArticleDetails() {
                                         </div>
                                     </div>
                                 </div>
-                                {token && user?.username === data.author.username && (
-                                    <div className="mt-4 flex gap-3">
-                                        <Link
-                                            to={`/article/${data.slug}/edit`}
-                                            className="rounded-4xl border border-destaque px-4 py-2 font-semibold text-destaque"
-                                        >
-                                            Editar artigo
-                                        </Link>
-                                        <Button
-                                            type="button"
-                                            fn={() => setDeleteDialogOpen(true)}
-                                            text={deleteMutation.isPending ? "Excluindo..." : "Excluir artigo"}
-                                            className="rounded-4xl border border-perigo px-4 py-2 font-semibold text-perigo disabled:cursor-not-allowed disabled:opacity-60"
-                                            disabled={deleteMutation.isPending}
-                                        />
-                                    </div>
-                                )}
+                                <div className="mt-4 flex flex-wrap gap-3">
+                                    <FavoriteButton article={data} />
+                                    {token && user?.username === data.author.username && (
+                                        <>
+                                            <Link
+                                                to={`/article/${data.slug}/edit`}
+                                                className="rounded-4xl border border-destaque px-4 py-2 font-semibold text-destaque"
+                                            >
+                                                Editar artigo
+                                            </Link>
+                                            <Button
+                                                type="button"
+                                                fn={() => setDeleteDialogOpen(true)}
+                                                text={deleteMutation.isPending ? "Excluindo..." : "Excluir artigo"}
+                                                className="rounded-4xl border border-perigo px-4 py-2 font-semibold text-perigo disabled:cursor-not-allowed disabled:opacity-60"
+                                                disabled={deleteMutation.isPending}
+                                            />
+                                        </>
+                                    )}
+                                </div>
                                 <div className="mt-8 whitespace-pre-wrap leading-relaxed">
                                     <Markdown>{data.body}</Markdown>
                                 </div>

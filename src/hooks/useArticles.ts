@@ -96,6 +96,35 @@ export function useDeleteArticle(slug: string) {
   return { mutation }
 }
 
+interface ToggleFavoriteVariables {
+  slug: string
+  favorited: boolean
+}
+
+export function useToggleFavoriteArticle() {
+  const queryClient = useQueryClient()
+
+  const mutation = useMutation({
+    mutationFn: ({ slug, favorited }: ToggleFavoriteVariables) =>
+      favorited
+        ? articlesService.favoriteArticle(slug)
+        : articlesService.unfavoriteArticle(slug),
+    onSuccess: (article) => {
+      queryClient.setQueryData(['articleDetail', article.slug], article)
+      void queryClient.invalidateQueries({ queryKey: ['articles'] })
+      void queryClient.invalidateQueries({ queryKey: ['articlesFeed'] })
+      toast.success(article.favorited
+        ? "Artigo adicionado aos favoritos!"
+        : "Artigo removido dos favoritos.")
+    },
+    onError: () => {
+      toast.error("Não foi possível atualizar os favoritos. Tente novamente.")
+    }
+  })
+
+  return { mutation }
+}
+
 export function useGetComments(slug: string) {
   return useQuery<CommentsResponse>({
     queryKey: ["comment", slug],
