@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
+import axios from 'axios'
 import { articlesService, type ArticlesResponse, type CommentsResponse, type TagsResponse } from '../services/articles.service'
 import type { Article, Comment, NewArticlePayload, UpdateArticlePayload } from '../types/article'
 import { toast } from 'react-toastify'
@@ -30,6 +31,10 @@ export function useArticleDetail(slug: string) {
     queryKey: ["articleDetail", slug],
     queryFn: () => articlesService.getArticle(slug),
     enabled: Boolean(slug),
+    retry: (failureCount, error) => {
+      if (axios.isAxiosError(error) && error.response?.status === 404) return false
+      return failureCount < 3
+    }
   })
 }
 

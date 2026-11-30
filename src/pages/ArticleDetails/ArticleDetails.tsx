@@ -5,7 +5,6 @@ import { useAuthStore } from "../../store/authStore";
 import { formatDate } from "../../utils/formatDate";
 import BadgeTag from "../../components/BadgeTag";
 import Markdown from "react-markdown";
-import CardMessage from "../../components/CardMessage";
 import Button from "../../components/Button";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
 import LoadingArticle from "./components/LoadingArticle";
@@ -14,6 +13,7 @@ import FavoriteButton from "../../components/FavoriteButton";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import type { Comment } from "../../types/article";
+import axios from "axios";
 
 export default function ArticleDetails() {
 
@@ -28,6 +28,8 @@ export default function ArticleDetails() {
     const { mutation: deleteMutation } = useDeleteArticle(slug);
 
     const { handleSubmit, register, reset } = useForm<Comment>();
+    const isArticleNotFound = axios.isAxiosError(error) && error.response?.status === 404;
+    const isNetworkError = axios.isAxiosError(error) && !error.response;
 
     function createComment(data: Comment) {
         mutation.mutate(data, {
@@ -42,17 +44,33 @@ export default function ArticleDetails() {
                     {isLoading ? (
                         <LoadingArticle />
                     ) : error ? (
-                        <CardMessage
-                            text="Não foi possível carregar o artigo. Verifique sua conexão."
-                            className="flex justify-center border-2 border-dashed border-line border-perigo p-4 rounded-card"
-                        >
-                            <Button
-                                fn={refetch}
-                                className="bg-destaque text-destaque-suave rounded-4xl p-2 font-semibold mt-5 disabled:cursor-not-allowed disabled:opacity-60"
-                                text={isFetching ? "Tentando novamente..." : "Tentar novamente"}
-                                disabled={isFetching}
-                            />
-                        </CardMessage>
+                        <div className="w-full rounded-card border border-texto-sec/20 bg-superficie p-5 text-center">
+                            <h1 className="font-display text-2xl">
+                                {isArticleNotFound ? "Artigo não encontrado" : "Não foi possível carregar o artigo"}
+                            </h1>
+                            <p role="alert" className="mt-2 text-texto-sec">
+                                {isArticleNotFound
+                                    ? "O artigo pode ter sido removido ou o endereço está incorreto."
+                                    : isNetworkError
+                                        ? "Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente."
+                                        : "Ocorreu um erro ao carregar o artigo. Tente novamente."}
+                            </p>
+                            {isArticleNotFound ? (
+                                <Link
+                                    to="/"
+                                    className="mt-5 inline-block rounded-4xl bg-destaque p-2 font-semibold text-destaque-suave"
+                                >
+                                    Voltar aos artigos
+                                </Link>
+                            ) : (
+                                <Button
+                                    fn={refetch}
+                                    className="mt-5 rounded-4xl bg-destaque p-2 font-semibold text-destaque-suave disabled:cursor-not-allowed disabled:opacity-60"
+                                    text={isFetching ? "Tentando novamente..." : "Tentar novamente"}
+                                    disabled={isFetching}
+                                />
+                            )}
+                        </div>
                     ) : data ? (
                         <>
                             <div>
