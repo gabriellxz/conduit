@@ -45,8 +45,8 @@ export default function ListComments({ comments, slug, user }: ListCommentsProps
                     <div className="mb-4 w-full min-w-0 rounded-card border-[0.5px] border-texto-sec/20 bg-superficie p-4" key={c.id}>
                         <div className="flex items-start justify-between gap-3">
                             <div className="flex items-center gap-2">
-                                {user?.image ? (
-                                    <img src={user.image} alt={user.username} className="w-8 h-8 rounded-full" />
+                                {c?.author.image ? (
+                                    <img src={c.author.image} alt={c.author.username} className="w-8 h-8 rounded-full" />
                                 ) : (
                                     <FaRegUserCircle className="w-8 h-8" />
                                 )}
