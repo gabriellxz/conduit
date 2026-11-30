@@ -63,7 +63,7 @@ export default function Profile() {
     return (
         <div className='xl:flex xl:justify-center'>
             <div className="w-full xl:max-w-5xl">
-                <div className="flex items-center gap-5">
+                <div className="sm:flex sm:items-center gap-5">
                     <div>
                         {
                             profile.image ? (
