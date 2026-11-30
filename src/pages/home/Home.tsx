@@ -5,9 +5,11 @@ import { useGetTags } from '../../hooks/useArticles'
 import FeedGlobal from './components/FeedGlobal';
 import YourFeed from './components/YourFeed';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export default function Home() {
 
+    const navigate = useNavigate();
     const token = useAuthStore((state) => state.token);
     const [tab, setTab] = useState<'global' | 'feed' | 'tag'>('global');
     const [selectedTag, setSelectedTag] = useState<string | null>(null);
@@ -33,7 +35,7 @@ export default function Home() {
                     <p className="mt-5 text-xl text-texto-sec">
                         Conduit é um espaço para escrever com calma e ler sem ruído. Explore os artigos ou crie uma conta para publicar.
                     </p>
-                    <Button text='Começar a escrever' className="bg-destaque text-destaque-suave rounded-4xl p-2 font-semibold mt-5" />
+                    <Button fn={() => navigate("/newArticle")} text='Começar a escrever' className="bg-destaque text-destaque-suave rounded-4xl p-2 font-semibold mt-5" />
                 </div>
                 <div className="mt-12 md:flex md:gap-12 ">
                     <div className='w-full'>
