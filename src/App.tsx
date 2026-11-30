@@ -22,7 +22,7 @@ function App() {
       </main>
       <Footer />
 
-      <ToastContainer/>
+      <ToastContainer position="bottom-center" />
     </div>
   )
 }
