@@ -1,3 +1,7 @@
+# Conduit
+
+Frontend de uma aplicação de publicação de artigos no estilo RealWorld. Usuários podem criar conta, publicar e editar artigos, seguir autores, favoritar publicações e comentar.
+
 ## Stack
 
 - **React e TypeScript**: interface em componentes e tipos para os dados da aplicação.
@@ -18,23 +22,27 @@
 
 ## Instalação e execução
 
-Na pasta `frontend`, instale as dependências:
+Na raiz do repositório, instale as dependências:
 
-```npm install
+```bash
+npm install
 ```
 
-Crie o arquivo `.env.local` nessa pasta e configure a URL base da API:
+Copie `.env.example` para `.env.local` e, se necessário, ajuste a URL base da API:
 
-```env
-VITE_API_URL=https://api.example.com/api
-```
-
-Substitua o endereço de exemplo pela URL da API que será usada. A aplicação lê essa variável para montar as requisições.
+A variável `VITE_API_URL` deve apontar para uma API compatível com RealWorld. Variáveis com prefixo `VITE_` ficam visíveis no navegador; não coloque segredos nesse arquivo.
 
 Inicie o servidor local:
 
 ```bash
 npm run dev
+```
+
+## Verificações
+
+```bash
+npm run lint
+npm run build
 ```
 
 ## Organização das pastas
@@ -52,7 +60,8 @@ src/
 └── utils/            # funções utilitárias
 ```
 
-As páginas ficam em `pages/`; elementos reutilizados entre páginas ficam em `components/`. Os hooks coordenam cache e mutações, enquanto `services/` concentra as chamadas HTTP. Artigos e comentários têm serviços e hooks separados para manter cada domínio independente.
+As páginas ficam em `pages/`, e os elementos compartilhados entre elas, em `components/`. Os hooks gerenciam o cache e as mutações, enquanto `services/` concentra as chamadas HTTP. Artigos e comentários têm serviços e hooks próprios, o que mantém os domínios independentes. As validações de formulários ficam em `schemas/`, e os tipos da aplicação, em `types/`. Já `store/` gerencia o estado global usando Zustand.
+
 
 ## Decisões técnicas e de UX
 
