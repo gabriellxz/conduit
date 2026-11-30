@@ -1,4 +1,4 @@
-import { FaRegUser } from "react-icons/fa";
+import { FaRegUserCircle } from "react-icons/fa";
 import type { Article } from "../types/article";
 import { formatDate } from "../utils/formatDate";
 import BadgeTag from "../components/BadgeTag";
@@ -14,7 +14,11 @@ export default function ArticleCard({ data }: ArticleProps) {
         <div className="bg-superficie p-4 rounded-[18px] mb-4 border-[0.5px] border-texto-sec/20">
             <div className="flex justify-between items-center">
                 <div className="flex gap-3 items-center">
-                    <FaRegUser size={28} />
+                    {data?.author.image ? (
+                        <img src={data.author.image} alt={data.author.username} className="w-8 h-8 rounded-full" />
+                    ) : (
+                        <FaRegUserCircle className="w-8 h-8" />
+                    )}
                     <div>
                         <Link to={`/profile/${encodeURIComponent(data.author.username)}`} className="hover:text-destaque">
                             {data.author.username}
