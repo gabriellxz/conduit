@@ -6,13 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Conduit</title>
 
-    <script>
-      try {
-        document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark"
-      } catch {
-        document.documentElement.data.theme = "dark"
-      }
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>
