@@ -118,9 +118,6 @@ export function useToggleFavoriteArticle() {
       queryClient.setQueryData(['articleDetail', article.slug], article)
       void queryClient.invalidateQueries({ queryKey: ['articles'] })
       void queryClient.invalidateQueries({ queryKey: ['articlesFeed'] })
-      toast.success(article.favorited
-        ? "Artigo adicionado aos favoritos!"
-        : "Artigo removido dos favoritos.")
     },
     onError: () => {
       toast.error("Não foi possível atualizar os favoritos. Tente novamente.")
