@@ -1,27 +1,24 @@
 import { useEffect, useState } from "react";
-import { useDeleteComment, useGetComments } from "../../../hooks/useArticles"
+import { useDeleteComment } from "../../../hooks/useComments"
 import type { Comment } from "../../../types/article";
 import type { AuthUser } from "../../../types/user";
 import { formatDate } from "../../../utils/formatDate";
 import { FaRegUserCircle } from "react-icons/fa";
-import { Link, useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import Button from "../../../components/Button";
 import ConfirmationDialog from "../../../components/ConfirmationDialog";
 
 interface ListCommentsProps {
+    comments: Comment[];
+    slug: string;
     user: AuthUser | null;
-    onCountChange: (count: number) => void;
 }
 
-export default function ListComments({ user, onCountChange }: ListCommentsProps) {
-
-    const { slug = "" } = useParams();
-    const { data } = useGetComments(slug)
+export default function ListComments({ comments, slug, user }: ListCommentsProps) {
     const { mutation: deleteMutation } = useDeleteComment(slug);
     const [commentToDelete, setCommentToDelete] = useState<Comment | null>(null);
     const [page, setPage] = useState(1);
 
-    const comments = data?.comments ?? [];
     const commentsPerPage = 5;
     const pageCount = Math.ceil(comments.length / commentsPerPage);
     const currentPage = Math.min(page, Math.max(pageCount, 1));
@@ -29,10 +26,6 @@ export default function ListComments({ user, onCountChange }: ListCommentsProps)
         (currentPage - 1) * commentsPerPage,
         currentPage * commentsPerPage
     );
-
-    useEffect(() => {
-        onCountChange(comments.length);
-    }, [comments.length, onCountChange])
 
     useEffect(() => {
         setPage(1);

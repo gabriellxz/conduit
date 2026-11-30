@@ -1,5 +1,5 @@
 import { http } from '../lib/http'
-import type { Article, Comment, NewArticlePayload, UpdateArticlePayload } from '../types/article'
+import type { Article, NewArticlePayload, UpdateArticlePayload } from '../types/article'
 
 export interface ArticlesResponse {
     articles: Article[];
@@ -12,14 +12,6 @@ export interface TagsResponse {
 
 export interface ArticleResponse {
     article: Article;
-}
-
-export interface CommentsResponse {
-    comments: Comment[];
-}
-
-export interface CommentResponse {
-    comment: Comment;
 }
 
 export const articlesService = {
@@ -65,19 +57,5 @@ export const articlesService = {
     unfavoriteArticle: async (slug: string): Promise<Article> => {
         const { data } = await http.delete<ArticleResponse>(`/articles/${encodeURIComponent(slug)}/favorite`)
         return data.article
-    },
-
-    getComments: async (slug: string): Promise<CommentsResponse> => {
-        const { data } = await http.get<CommentsResponse>(`/articles/${slug}/comments`)
-        return data
-    },
-
-    createComment: async (slug: string, data: Comment): Promise<Comment> => {
-        const { data: response } = await http.post<CommentResponse>(`/articles/${slug}/comments`, {comment: data})
-        return response.comment
-    },
-
-    deleteComment: async (slug: string, id: number): Promise<void> => {
-        await http.delete(`/articles/${slug}/comments/${id}`)
     }
 }

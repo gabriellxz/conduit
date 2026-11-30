@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom"
-import { useArticleDetail, useCreateComment, useDeleteArticle } from "../../hooks/useArticles";
+import { useArticleDetail, useDeleteArticle } from "../../hooks/useArticles";
 import { FaRegUserCircle } from "react-icons/fa";
 import { useAuthStore } from "../../store/authStore";
 import { formatDate } from "../../utils/formatDate";
@@ -8,34 +8,22 @@ import Markdown from "react-markdown";
 import Button from "../../components/Button";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
 import LoadingArticle from "./components/LoadingArticle";
-import ListComments from "./components/ListComments";
+import ArticleComments from "./components/ArticleComments";
 import FavoriteButton from "../../components/FavoriteButton";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
-import type { Comment } from "../../types/article";
 import axios from "axios";
 
 export default function ArticleDetails() {
 
-    const [commentsCount, setCommentsCount] = useState(0);
     const [isDeleteDialogOpen, setDeleteDialogOpen] = useState(false);
     const token = useAuthStore((state) => state.token);
     const user = useAuthStore((state) => state.user);
     const { slug = "" } = useParams();
 
     const { data, isLoading, isFetching, error, refetch } = useArticleDetail(slug);
-    const { mutation } = useCreateComment(slug);
     const { mutation: deleteMutation } = useDeleteArticle(slug);
-
-    const { handleSubmit, register, reset } = useForm<Comment>();
     const isArticleNotFound = axios.isAxiosError(error) && error.response?.status === 404;
     const isNetworkError = axios.isAxiosError(error) && !error.response;
-
-    function createComment(data: Comment) {
-        mutation.mutate(data, {
-            onSuccess: () => reset()
-        })
-    }
 
     return (
         <div className='xl:flex xl:justify-center'>
@@ -120,37 +108,7 @@ export default function ArticleDetails() {
                                 </div>
                             </div>
 
-                            <div className="mt-3">
-                                <div>
-                                    <h1 className="font-display text-2xl">Comentários ({commentsCount})</h1>
-                                </div>
-
-                                <div className="mt-3">
-                                    {
-                                        !token ? (
-                                            <p>
-                                                <Link to="/login" className="text-destaque underline">Entre</Link> ou <Link to="/register" className="text-destaque underline">crie uma conta</Link> para comentar.
-                                            </p>
-                                        ) : (
-                                            <form onSubmit={handleSubmit(createComment)}>
-                                                <textarea
-                                                {...register('body')}
-                                                    className="bg-superficie w-full border-[0.5px] border-borda-campo p-3 rounded-2xl"
-                                                />
-                                                <Button
-                                                    text={mutation.isPending ? "Publicando..." : "Publicar comentário"}
-                                                    className="bg-destaque text-destaque-suave rounded-4xl p-3 font-semibold disabled:cursor-not-allowed disabled:opacity-60"
-                                                    disabled={mutation.isPending}
-                                                />
-                                            </form>
-                                        )
-                                    }
-                                </div>
-                            </div>
-
-                            <div className="mt-5">
-                                <ListComments user={user} onCountChange={setCommentsCount} />
-                            </div>
+                            <ArticleComments slug={slug} token={token} user={user} />
                         </>
                     ) : null}
                 </div>

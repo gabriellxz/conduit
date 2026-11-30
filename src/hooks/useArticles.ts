@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
-import { articlesService, type ArticlesResponse, type CommentsResponse, type TagsResponse } from '../services/articles.service'
-import type { Article, Comment, NewArticlePayload, UpdateArticlePayload } from '../types/article'
+import { articlesService, type ArticlesResponse, type TagsResponse } from '../services/articles.service'
+import type { Article, NewArticlePayload, UpdateArticlePayload } from '../types/article'
 import { toast } from 'react-toastify'
 
 export function useGetArticles(params?: { tag?: string, author?: string, favorited?: string, limit: number, offset: number }) {
@@ -124,48 +124,6 @@ export function useToggleFavoriteArticle() {
     },
     onError: () => {
       toast.error("Não foi possível atualizar os favoritos. Tente novamente.")
-    }
-  })
-
-  return { mutation }
-}
-
-export function useGetComments(slug: string) {
-  return useQuery<CommentsResponse>({
-    queryKey: ["comment", slug],
-    queryFn: () => articlesService.getComments(slug),
-    enabled: Boolean(slug)
-  })
-}
-
-export function useCreateComment(slug: string) {
-  const queryClient = useQueryClient()
-
-  const mutation = useMutation({
-    mutationFn: (data: Comment) => articlesService.createComment(slug, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["comment", slug] })
-      toast.success("Comentário publicado com sucesso!");
-    },
-    onError: () => {
-      toast.error("Ocorreu um erro ao publicar o seu comentário.")
-    }
-  })
-
-  return { mutation }
-}
-
-export function useDeleteComment(slug: string) {
-  const queryClient = useQueryClient()
-
-  const mutation = useMutation({
-    mutationFn: (id: number) => articlesService.deleteComment(slug, id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["comment", slug] })
-      toast.success("Comentário excluído com sucesso!")
-    },
-    onError: () => {
-      toast.error("Não foi possível excluir o comentário. Tente novamente.")
     }
   })
 
