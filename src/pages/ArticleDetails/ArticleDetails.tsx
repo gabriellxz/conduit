@@ -39,7 +39,7 @@ export default function ArticleDetails() {
 
     return (
         <div className='xl:flex xl:justify-center'>
-            <div>
+            <div className="min-w-0 w-full">
                 <div className="text-texto mx-auto w-full max-w-3xl px-5 py-8 border-b-[0.5px] border-texto-sec/20">
                     {isLoading ? (
                         <LoadingArticle />
@@ -110,7 +110,7 @@ export default function ArticleDetails() {
                                         </>
                                     )}
                                 </div>
-                                <div className="mt-8 whitespace-pre-wrap leading-relaxed">
+                                <div className="mt-8 min-w-0 max-w-full overflow-x-auto whitespace-pre-wrap break-words leading-relaxed">
                                     <Markdown>{data.body}</Markdown>
                                 </div>
                                 <div className="mt-5 text-texto-sec flex gap-3 flex-wrap">
