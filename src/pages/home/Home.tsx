@@ -5,6 +5,8 @@ import FeedGlobal from './components/FeedGlobal';
 import YourFeed from './components/YourFeed';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import Button from '../../components/Button';
+import CardMessage from '../../components/CardMessage';
 
 export default function Home() {
 
@@ -12,7 +14,13 @@ export default function Home() {
     const [tab, setTab] = useState<'global' | 'feed' | 'tag'>('global');
     const [selectedTag, setSelectedTag] = useState<string | null>(null);
 
-    const { data: dataTags } = useGetTags();
+    const {
+        data: dataTags,
+        isLoading: isTagsLoading,
+        isFetching: isTagsFetching,
+        error: tagsError,
+        refetch: refetchTags
+    } = useGetTags();
     const activeTab = !token && tab === 'feed' ? 'global' : tab;
 
     useEffect(() => {
@@ -109,7 +117,7 @@ export default function Home() {
                 <aside className="md:border-l md:border-linha md:pl-6">
                     <h2 className="font-display text-xl">Explorar por tema</h2>
                     <div className="mt-3 flex flex-wrap gap-2 text-texto-sec">
-                        {dataTags?.tags?.map((tag: string) => (
+                        {dataTags?.tags.map((tag: string) => (
                             <BadgeTag
                                 tags={tag}
                                 key={tag}
@@ -118,6 +126,32 @@ export default function Home() {
                             />
                         ))}
                     </div>
+                    {isTagsLoading && (
+                        <p role="status" className="mt-3 text-sm text-texto-sec">
+                            Carregando temas...
+                        </p>
+                    )}
+                    {tagsError && (
+                        <CardMessage
+                            role="alert"
+                            text="Não foi possível carregar os temas."
+                            textSec="Verifique sua conexão e tente novamente."
+                            className="mt-3 rounded-card border-2 border-dashed border-perigo p-3"
+                        >
+                            <Button
+                                type="button"
+                                fn={() => void refetchTags()}
+                                text={isTagsFetching ? "Tentando novamente..." : "Tentar novamente"}
+                                className="mt-2 rounded-4xl bg-destaque p-2 font-semibold text-destaque-suave disabled:cursor-not-allowed disabled:opacity-60"
+                                disabled={isTagsFetching}
+                            />
+                        </CardMessage>
+                    )}
+                    {!isTagsLoading && !tagsError && dataTags?.tags.length === 0 && (
+                        <p className="mt-3 text-sm text-texto-sec">
+                            Nenhum tema disponível no momento.
+                        </p>
+                    )}
                 </aside>
             </div>
         </main>
