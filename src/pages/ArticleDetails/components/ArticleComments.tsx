@@ -5,6 +5,8 @@ import { useCreateComment, useGetComments } from "../../../hooks/useComments";
 import type { Comment } from "../../../types/article";
 import type { AuthUser } from "../../../types/user";
 import ListComments from "./ListComments";
+import { commentSchema, type CommentFormData } from "../../../schemas/comment";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 interface ArticleCommentsProps {
     slug: string;
@@ -13,13 +15,15 @@ interface ArticleCommentsProps {
 }
 
 export default function ArticleComments({ slug, token, user }: ArticleCommentsProps) {
-    const { data, isLoading, error, refetch, isFetching } = useGetComments(slug);
+    const { data } = useGetComments(slug);
     const { mutation } = useCreateComment(slug);
-    const { handleSubmit, register, reset } = useForm<Comment>();
+    const { handleSubmit, register, reset, formState: { errors } } = useForm<CommentFormData>({
+        resolver: zodResolver(commentSchema)
+    });
     const comments = data?.comments ?? [];
 
-    function createComment(comment: Comment) {
-        mutation.mutate(comment, {
+    function createComment(comment: CommentFormData) {
+        mutation.mutate(comment as Comment, {
             onSuccess: () => reset()
         });
     }
@@ -42,6 +46,9 @@ export default function ArticleComments({ slug, token, user }: ArticleCommentsPr
                             {...register("body")}
                             className="bg-superficie w-full border-[0.5px] border-borda-campo p-3 rounded-2xl"
                         />
+                        <p>
+                            {errors.body && <span className="text-red-500 text-sm mt-1">{errors.body?.message}</span>}
+                        </p>
                         <Button
                             text={mutation.isPending ? "Publicando..." : "Publicar comentário"}
                             className="bg-destaque text-destaque-suave rounded-4xl p-3 font-semibold disabled:cursor-not-allowed disabled:opacity-60"
