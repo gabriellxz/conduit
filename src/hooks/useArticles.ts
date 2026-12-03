@@ -5,17 +5,38 @@ import { articlesService, type ArticlesResponse, type TagsResponse } from '../se
 import type { Article, NewArticlePayload, UpdateArticlePayload } from '../types/article'
 import { toast } from 'react-toastify'
 
-export function useGetArticles(params?: { tag?: string, author?: string, favorited?: string, limit: number, offset: number }) {
-  return useQuery<ArticlesResponse>({
-    queryKey: ['articles', params],
-    queryFn: () => articlesService.listArticles(params),
-  })
+interface GetArticlesParams {
+  tag?: string;
+  author?: string;
+  favorited?: string;
+  limit: number;
+  offset: number;
+  feed?: boolean;
 }
 
-export function useArticlesFeed(params?: { limit: number, offset: number }) {
+export function useGetArticles({ feed = false, ...params }: GetArticlesParams) {
   return useQuery<ArticlesResponse>({
-    queryKey: ['articlesFeed', params],
-    queryFn: () => articlesService.listArticlesFeed(params)
+    queryKey: [feed ? 'articlesFeed' : 'articles', params],
+    queryFn: async () => {
+      const requestedPage = Math.floor(params.offset / params.limit) + 1;
+      const fetchArticles = () => feed
+        ? articlesService.listArticlesFeed(params)
+        : articlesService.listArticles(params);
+      const response = await fetchArticles();
+      const totalPages = Math.ceil(response.articlesCount / params.limit);
+      const currentPage = Math.min(requestedPage, Math.max(totalPages, 1));
+
+      if (currentPage === requestedPage) return response;
+
+      const correctedParams = {
+        ...params,
+        offset: (currentPage - 1) * params.limit
+      };
+
+      return feed
+        ? articlesService.listArticlesFeed(correctedParams)
+        : articlesService.listArticles(correctedParams);
+    }
   })
 }
 

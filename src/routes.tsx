@@ -1,13 +1,5 @@
 import { createBrowserRouter } from 'react-router-dom'
 import App from './App'
-import Home from './pages/home/Home'
-import Login from './pages/Login'
-import Register from './pages/Register'
-import Configs from './pages/Configs'
-import Profile from './pages/Profile/Profile'
-import ArticleDetails from './pages/ArticleDetails/ArticleDetails'
-import NotFound from './pages/NotFound'
-import NewArticle from './pages/NewArticle'
 import ProtectedRoute from './components/ProtectedRoute'
 
 const router = createBrowserRouter([
@@ -17,48 +9,48 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Home />,
+        lazy: async () => ({ Component: (await import('./pages/home/Home')).default }),
       },
       {
         path: "/login",
-        element: <Login />
+        lazy: async () => ({ Component: (await import('./pages/Login')).default })
       },
       {
         path: "/register",
-        element: <Register />
+        lazy: async () => ({ Component: (await import('./pages/Register')).default })
       },
       {
         path: "/article/:slug",
-        element: <ArticleDetails />
+        lazy: async () => ({ Component: (await import('./pages/ArticleDetails/ArticleDetails')).default })
       },
       {
         path: "profile/:username",
-        element: <Profile />
+        lazy: async () => ({ Component: (await import('./pages/Profile/Profile')).default })
       },
       {
         element: <ProtectedRoute />,
         children: [
           {
             path: "configs",
-            element: <Configs />
+            lazy: async () => ({ Component: (await import('./pages/Configs')).default })
           },
           {
             path: "profile",
-            element: <Profile />
+            lazy: async () => ({ Component: (await import('./pages/Profile/Profile')).default })
           },
           {
             path: "newArticle",
-            element: <NewArticle />
+            lazy: async () => ({ Component: (await import('./pages/NewArticle')).default })
           },
           {
             path: "article/:slug/edit",
-            element: <NewArticle />
+            lazy: async () => ({ Component: (await import('./pages/NewArticle')).default })
           }
         ]
       },
       {
         path: "*",
-        element: <NotFound />
+        lazy: async () => ({ Component: (await import('./pages/NotFound')).default })
       }
     ],
   }

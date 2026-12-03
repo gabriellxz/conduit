@@ -66,6 +66,7 @@ As páginas ficam em `pages/`, e os elementos compartilhados entre elas, em `com
 ## Decisões técnicas e de UX
 
 - O token de autenticação é anexado às requisições pelo cliente HTTP; páginas privadas são protegidas pelas rotas.
+- As páginas são carregadas sob demanda pelo React Router, e feeds e perfis compartilham a visualização de listas de artigos.
 - O TanStack Query mantém os dados remotos em cache e invalida feeds e detalhes após alterações relevantes.
 - As listas de artigos e comentários mostram até cinco itens por página.
 - Erros de artigo inexistente (404) são apresentados separadamente de falhas de conexão.

@@ -1,38 +1,39 @@
 import { Skeleton } from "@mui/material";
-import ArticleCard from "../../../components/ArticleCard";
-import ArticlePagination from "../../../components/ArticlePagination";
-import Button from "../../../components/Button";
-import CardMessage from "../../../components/CardMessage";
-import type { Article } from "../../../types/article";
+import ArticlePagination from "./ArticlePagination";
+import ArticleCard from "./ArticleCard";
+import Button from "./Button";
+import CardMessage from "./CardMessage";
+import type { Article } from "../types/article";
 
-interface ArticleFeedViewProps {
+interface ArticleListViewProps {
     articles?: Article[];
     isLoading: boolean;
     isFetching: boolean;
     hasError: boolean;
     onRetry: () => void;
-    page: number;
+    currentPage: number;
     totalPages: number;
     onPageChange: (page: number) => void;
     emptyState?: {
         text: string;
         textSec: string;
+        className?: string;
     };
     errorClassName?: string;
 }
 
-export default function ArticleFeedView({
+export default function ArticleListView({
     articles,
     isLoading,
     isFetching,
     hasError,
     onRetry,
-    page,
+    currentPage,
     totalPages,
     onPageChange,
     emptyState,
     errorClassName = "flex justify-center border-2 border-dashed border-line border-perigo p-4 rounded-card"
-}: ArticleFeedViewProps) {
+}: ArticleListViewProps) {
     return (
         <>
             {isLoading ? (
@@ -66,13 +67,17 @@ export default function ArticleFeedView({
                 </CardMessage>
             )}
 
-            <ArticlePagination currentPage={page} totalPages={totalPages} onPageChange={onPageChange} />
+            <ArticlePagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={onPageChange}
+            />
 
             {!hasError && articles?.length === 0 && emptyState && (
                 <CardMessage
                     text={emptyState.text}
                     textSec={emptyState.textSec}
-                    className="flex justify-center border-2 border-dashed border-line border-borda-campo p-4 rounded-card mb-4"
+                    className={emptyState.className ?? "flex justify-center border-2 border-dashed border-line border-borda-campo p-4 rounded-card mb-4"}
                 />
             )}
         </>

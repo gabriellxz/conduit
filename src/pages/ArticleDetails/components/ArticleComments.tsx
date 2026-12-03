@@ -13,7 +13,7 @@ interface ArticleCommentsProps {
 }
 
 export default function ArticleComments({ slug, token, user }: ArticleCommentsProps) {
-    const { data } = useGetComments(slug);
+    const { data, isLoading, error, refetch, isFetching } = useGetComments(slug);
     const { mutation } = useCreateComment(slug);
     const { handleSubmit, register, reset } = useForm<Comment>();
     const comments = data?.comments ?? [];
