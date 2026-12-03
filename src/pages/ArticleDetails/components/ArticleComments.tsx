@@ -2,7 +2,6 @@ import { useForm } from "react-hook-form";
 import { Link } from "react-router-dom";
 import Button from "../../../components/Button";
 import { useCreateComment, useGetComments } from "../../../hooks/useComments";
-import type { Comment } from "../../../types/article";
 import type { AuthUser } from "../../../types/user";
 import ListComments from "./ListComments";
 import { commentSchema, type CommentFormData } from "../../../schemas/comment";
@@ -23,7 +22,7 @@ export default function ArticleComments({ slug, token, user }: ArticleCommentsPr
     const comments = data?.comments ?? [];
 
     function createComment(comment: CommentFormData) {
-        mutation.mutate(comment as Comment, {
+        mutation.mutate(comment, {
             onSuccess: () => reset()
         });
     }
@@ -41,14 +40,21 @@ export default function ArticleComments({ slug, token, user }: ArticleCommentsPr
                         <Link to="/register" className="text-destaque underline">crie uma conta</Link> para comentar.
                     </p>
                 ) : (
-                    <form onSubmit={handleSubmit(createComment)}>
+                    <form noValidate onSubmit={handleSubmit(createComment)}>
+                        <label className="sr-only" htmlFor="comment-body">Comentário</label>
                         <textarea
+                            id="comment-body"
                             {...register("body")}
+                            required
+                            aria-invalid={Boolean(errors.body)}
+                            aria-describedby={errors.body ? "comment-body-error" : undefined}
                             className="bg-superficie w-full border-[0.5px] border-borda-campo p-3 rounded-2xl"
                         />
-                        <p>
-                            {errors.body && <span className="text-red-500 text-sm mt-1">{errors.body?.message}</span>}
-                        </p>
+                        {errors.body && (
+                            <span id="comment-body-error" role="alert" className="text-perigo text-sm mt-1">
+                                {errors.body.message}
+                            </span>
+                        )}
                         <Button
                             text={mutation.isPending ? "Publicando..." : "Publicar comentário"}
                             className="bg-destaque text-destaque-suave rounded-4xl p-3 font-semibold disabled:cursor-not-allowed disabled:opacity-60"

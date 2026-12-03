@@ -65,6 +65,7 @@ export default function Login() {
         <div className="flex justify-center">
             <form
                 className="text-texto w-full max-w-md"
+                noValidate
                 onChange={() => {
                     setInvalidCredentials(false);
                 }}
@@ -83,20 +84,28 @@ export default function Login() {
                         </p>
                     )}
                     <div className="flex flex-col mb-5">
-                        <label className="mb-1">E-mail</label>
+                        <label className="mb-1" htmlFor="login-email">E-mail</label>
                         <InputText
+                            id="login-email"
                             type="email"
+                            required
+                            aria-invalid={Boolean(errors.email)}
+                            aria-describedby={errors.email ? "login-email-error" : undefined}
                             {...register('email')}
                         />
-                        {errors.email && <span className="text-red-500 text-sm mt-1">{errors.email.message}</span>}
+                        {errors.email && <span id="login-email-error" role="alert" className="text-perigo text-sm mt-1">{errors.email.message}</span>}
                     </div>
                     <div className="flex flex-col mb-5">
-                        <label className="mb-1">Senha</label>
+                        <label className="mb-1" htmlFor="login-password">Senha</label>
                         <InputText
+                            id="login-password"
                             type="password"
+                            required
+                            aria-invalid={Boolean(errors.password)}
+                            aria-describedby={errors.password ? "login-password-error" : undefined}
                             {...register('password')}
                         />
-                        {errors.password && <span className="text-red-500 text-sm mt-1">{errors.password.message}</span>}
+                        {errors.password && <span id="login-password-error" role="alert" className="text-perigo text-sm mt-1">{errors.password.message}</span>}
                     </div>
                     <Button
                         text={mutation.isPending ? "Entrando..." : "Entrar"}

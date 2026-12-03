@@ -34,3 +34,7 @@ export interface Comment {
   body: string
   author: Author
 }
+
+export interface NewCommentPayload {
+  body: string
+}

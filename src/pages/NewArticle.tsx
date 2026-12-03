@@ -83,32 +83,50 @@ export default function NewArticle() {
 
     return (
         <main className="mx-auto w-full max-w-3xl px-5 py-8">
-            <form className="text-texto w-full" onSubmit={handleSubmit(submit)}>
+            <form className="text-texto w-full" noValidate onSubmit={handleSubmit(submit)}>
                 <div>
                     <h1 className="font-display text-[2.2rem]">{isEditing ? "Editar artigo" : "Novo artigo"}</h1>
                 </div>
                 <div className="mt-5">
                     <div className="flex flex-col mb-5">
-                        <label className="mb-1">Título</label>
-                        <InputText type="text" {...register("title")} />
-                        {errors.title && <span role="alert" className="mt-1 text-sm text-perigo">{errors.title.message}</span>}
+                        <label className="mb-1" htmlFor="article-title">Título</label>
+                        <InputText
+                            id="article-title"
+                            type="text"
+                            required
+                            aria-invalid={Boolean(errors.title)}
+                            aria-describedby={errors.title ? "article-title-error" : undefined}
+                            {...register("title")}
+                        />
+                        {errors.title && <span id="article-title-error" role="alert" className="mt-1 text-sm text-perigo">{errors.title.message}</span>}
                     </div>
                     <div className="flex flex-col mb-5">
-                        <label className="mb-1">Sobre o que trata esse artigo?</label>
-                        <InputText type="text" {...register("description")} />
-                        {errors.description && <span role="alert" className="mt-1 text-sm text-perigo">{errors.description.message}</span>}
+                        <label className="mb-1" htmlFor="article-description">Sobre o que trata esse artigo?</label>
+                        <InputText
+                            id="article-description"
+                            type="text"
+                            required
+                            aria-invalid={Boolean(errors.description)}
+                            aria-describedby={errors.description ? "article-description-error" : undefined}
+                            {...register("description")}
+                        />
+                        {errors.description && <span id="article-description-error" role="alert" className="mt-1 text-sm text-perigo">{errors.description.message}</span>}
                     </div>
                     <div className="flex flex-col mb-5">
-                        <label className="mb-1">Escreva seu artigo (em Markdown)</label>
+                        <label className="mb-1" htmlFor="article-body">Escreva seu artigo (em Markdown)</label>
                         <textarea
+                            id="article-body"
                             className="bg-superficie min-h-96 resize-y border-[0.5px] border-borda-campo p-3 rounded-2xl"
+                            required
+                            aria-invalid={Boolean(errors.body)}
+                            aria-describedby={errors.body ? "article-body-error" : undefined}
                             {...register("body")}
                         />
-                        {errors.body && <span role="alert" className="mt-1 text-sm text-perigo">{errors.body.message}</span>}
+                        {errors.body && <span id="article-body-error" role="alert" className="mt-1 text-sm text-perigo">{errors.body.message}</span>}
                     </div>
                     <div className="flex flex-col mb-5">
-                        <label className="mb-1">Tags (separadas por vírgula)</label>
-                        <InputText type="text" {...register("tags")} />
+                        <label className="mb-1" htmlFor="article-tags">Tags (separadas por vírgula)</label>
+                        <InputText id="article-tags" type="text" {...register("tags")} />
                     </div>
                     <Button
                         text={isSubmitting

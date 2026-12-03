@@ -26,7 +26,7 @@ export default function Register() {
 
     return (
         <div className="flex justify-center">
-            <form className="text-texto w-full max-w-md" onSubmit={handleSubmit(submit)}>
+            <form className="text-texto w-full max-w-md" noValidate onSubmit={handleSubmit(submit)}>
                 <div>
                     <h1 className="font-display text-[2.2rem]">Criar conta</h1>
                     <p className="text-texto-sec">
@@ -35,22 +35,40 @@ export default function Register() {
                 </div>
                 <div className="mt-5">
                     <div className="flex flex-col mb-5">
-                        <label className="mb-1">Nome do usuário</label>
+                        <label className="mb-1" htmlFor="register-username">Nome do usuário</label>
                         <InputText
+                            id="register-username"
+                            required
+                            aria-invalid={Boolean(errors.username)}
+                            aria-describedby={errors.username ? "register-username-error" : undefined}
                             {...register('username')}
                             type="text"
                         />
-                        {errors.username && <span className="text-red-500 text-sm mt-1">{errors.username.message}</span>}
+                        {errors.username && <span id="register-username-error" role="alert" className="text-perigo text-sm mt-1">{errors.username.message}</span>}
                     </div>
                     <div className="flex flex-col mb-5">
-                        <label className="mb-1">E-mail</label>
-                        <InputText {...register('email')} type="email" />
-                        {errors.email && <span className="text-red-500 text-sm mt-1">{errors.email.message}</span>}
+                        <label className="mb-1" htmlFor="register-email">E-mail</label>
+                        <InputText
+                            id="register-email"
+                            required
+                            aria-invalid={Boolean(errors.email)}
+                            aria-describedby={errors.email ? "register-email-error" : undefined}
+                            {...register('email')}
+                            type="email"
+                        />
+                        {errors.email && <span id="register-email-error" role="alert" className="text-perigo text-sm mt-1">{errors.email.message}</span>}
                     </div>
                     <div className="flex flex-col mb-5">
-                        <label className="mb-1">Senha</label>
-                        <InputText {...register('password')} type="password" />
-                        {errors.password && <span className="text-red-500 text-sm mt-1">{errors.password.message}</span>}
+                        <label className="mb-1" htmlFor="register-password">Senha</label>
+                        <InputText
+                            id="register-password"
+                            type="password"
+                            required
+                            aria-invalid={Boolean(errors.password)}
+                            aria-describedby={errors.password ? "register-password-error" : undefined}
+                            {...register('password')}
+                        />
+                        {errors.password && <span id="register-password-error" role="alert" className="text-perigo text-sm mt-1">{errors.password.message}</span>}
                     </div>
                     <Button
                         text={mutation.isPending ? "Criando conta..." : "Criar conta"}

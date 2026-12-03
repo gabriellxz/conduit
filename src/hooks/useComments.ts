@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import { commentsService, type CommentsResponse } from "../services/comments.service";
-import type { Comment } from "../types/article";
+import type { NewCommentPayload } from "../types/article";
 
 export function useGetComments(slug: string) {
     return useQuery<CommentsResponse>({
@@ -15,7 +15,7 @@ export function useCreateComment(slug: string) {
     const queryClient = useQueryClient();
 
     const mutation = useMutation({
-        mutationFn: (comment: Comment) => commentsService.createComment(slug, comment),
+        mutationFn: (comment: NewCommentPayload) => commentsService.createComment(slug, comment),
         onSuccess: () => {
             void queryClient.invalidateQueries({ queryKey: ["comment", slug] });
             toast.success("Comentário publicado com sucesso!");

@@ -1,5 +1,5 @@
 import { http } from "../lib/http";
-import type { Comment } from "../types/article";
+import type { Comment, NewCommentPayload } from "../types/article";
 
 export interface CommentsResponse {
     comments: Comment[];
@@ -15,7 +15,7 @@ export const commentsService = {
         return data;
     },
 
-    createComment: async (slug: string, comment: Comment): Promise<Comment> => {
+    createComment: async (slug: string, comment: NewCommentPayload): Promise<Comment> => {
         const { data } = await http.post<CommentResponse>(`/articles/${slug}/comments`, { comment });
         return data.comment;
     },
