@@ -1,9 +1,8 @@
 import { Link, useParams } from "react-router-dom"
 import { useArticleDetail, useDeleteArticle } from "../../hooks/useArticles";
-import { FaRegUserCircle } from "react-icons/fa";
 import { useAuthStore } from "../../store/authStore";
-import { formatDate } from "../../utils/formatDate";
 import BadgeTag from "../../components/BadgeTag";
+import AuthorByline from "../../components/AuthorByline";
 import Markdown from "react-markdown";
 import Button from "../../components/Button";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
@@ -65,17 +64,7 @@ export default function ArticleDetails() {
                                 <h1 className="font-display text-4xl">{data.title}</h1>
                                 <div className="mt-3">
                                     <div className="flex items-center gap-2">
-                                        {user?.image ? (
-                                            <img src={user.image} alt={user.username} className="w-8 h-8 rounded-full" />
-                                        ) : (
-                                            <FaRegUserCircle className="w-8 h-8" />
-                                        )}
-                                        <div>
-                                            <Link to={`/profile/${encodeURIComponent(data.author.username)}`} className="hover:text-destaque">
-                                                {data.author.username}
-                                            </Link>
-                                            <p className="text-sm text-texto-sec">{formatDate(data.createdAt)}</p>
-                                        </div>
+                                        <AuthorByline author={data.author} createdAt={data.createdAt} />
                                     </div>
                                 </div>
                                 <div className="mt-4 flex flex-wrap gap-3">

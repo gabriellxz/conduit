@@ -2,11 +2,9 @@ import { useEffect, useState } from "react";
 import { useDeleteComment } from "../../../hooks/useComments"
 import type { Comment } from "../../../types/article";
 import type { AuthUser } from "../../../types/user";
-import { formatDate } from "../../../utils/formatDate";
-import { FaRegUserCircle } from "react-icons/fa";
-import { Link } from "react-router-dom";
 import Button from "../../../components/Button";
 import ConfirmationDialog from "../../../components/ConfirmationDialog";
+import AuthorByline from "../../../components/AuthorByline";
 
 interface ListCommentsProps {
     comments: Comment[];
@@ -45,17 +43,7 @@ export default function ListComments({ comments, slug, user }: ListCommentsProps
                     <div className="mb-4 w-full min-w-0 rounded-card border-[0.5px] border-texto-sec/20 bg-superficie p-4" key={c.id}>
                         <div className="flex items-start justify-between gap-3">
                             <div className="flex items-center gap-2">
-                                {c?.author.image ? (
-                                    <img src={c.author.image} alt={c.author.username} className="w-8 h-8 rounded-full" />
-                                ) : (
-                                    <FaRegUserCircle className="w-8 h-8" />
-                                )}
-                                <div>
-                                    <Link to={`/profile/${encodeURIComponent(c.author.username)}`} className="hover:text-destaque">
-                                        {c.author.username}
-                                    </Link>
-                                    <p className="text-sm text-texto-sec">{formatDate(c.createdAt)}</p>
-                                </div>
+                                <AuthorByline author={c.author} createdAt={c.createdAt} />
                             </div>
                             {user?.username === c.author.username && (
                                 <Button
